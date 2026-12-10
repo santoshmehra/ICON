@@ -1,0 +1,111 @@
+/* Media Center: public videos on the Capital Markets by ICON YouTube channel. Updated daily. Newest first. */
+window.ICON_DATA = window.ICON_DATA || {};
+ICON_DATA.channel = {"youtube": "https://www.youtube.com/@capitalmarketsbyicon", "instagram": "https://www.instagram.com/capitalmarketsbyicon/", "linkedin": "https://www.linkedin.com/company/iconbyamatya/"};
+ICON_DATA.videosUpdated = "2026-12-10";
+ICON_DATA.videos = [
+ {
+  "id": "8DAgI4K8s_s",
+  "date": "2026-12-10",
+  "title": "Cult.fit IPO: priced as a platform, or as a gym chain?",
+  "kind": "short",
+  "cat": "IPO"
+ },
+ {
+  "id": "f_kY4JNxds4",
+  "date": "2026-12-09",
+  "title": "OYO (PRISM) IPO at ₹13, below what SoftBank paid. Cheap, or just cheaper?",
+  "kind": "short",
+  "cat": "IPO"
+ },
+ {
+  "id": "3D_siBwBb9s",
+  "date": "2026-12-08",
+  "title": "NBFC IPOs: 9 of 19 below issue price, AA bonds at 8.7%. Bond or IPO?",
+  "kind": "short",
+  "cat": "IPO"
+ },
+ {
+  "id": "N-s5NMG4tek",
+  "date": "2026-12-08",
+  "title": "Swara Baby Products IPO: ₹1,000 cr to ₹632 cr, 0.66x, still priced at the top",
+  "kind": "short",
+  "cat": "IPO"
+ },
+ {
+  "id": "C91mIfQNfhI",
+  "date": "2026-12-06",
+  "title": "Six words, then deleted: what really crashed Bitcoin, and why your bank should care",
+  "kind": "short",
+  "cat": "Markets"
+ },
+ {
+  "id": "4xqtfc88A8c",
+  "date": "2026-12-06",
+  "title": "SpiceJet grounded: ₹5,313 cr raised, six planes flying. Rescue or resolution?",
+  "kind": "short",
+  "cat": "Markets"
+ },
+ {
+  "id": "CRr7GOFd7Do",
+  "date": "2026-12-06",
+  "title": "SpiceJet vs IndiGo: from 9x to 167x, the Elara warrants and what next for SpiceJet",
+  "kind": "video",
+  "cat": "Markets"
+ },
+ {
+  "id": "dQ-BJtJxc8s",
+  "date": "2026-12-05",
+  "title": "Razorpay IPO: loss-making, priced near Paytm, growing a third as fast",
+  "kind": "short",
+  "cat": "IPO"
+ },
+ {
+  "id": "qvmRE3GgGQk",
+  "date": "2026-12-04",
+  "title": "Integris Medtech IPO: a stent maker whose FY26 profit needed a stent",
+  "kind": "short",
+  "cat": "IPO"
+ },
+ {
+  "id": "IlDg6kB09pk",
+  "date": "2026-12-04",
+  "title": "MSEDCL IPO: Mahavitaran's farm dues are now owed by its owner",
+  "kind": "short",
+  "cat": "IPO"
+ },
+ {
+  "id": "fItrcvzXzww",
+  "date": "2026-12-03",
+  "title": "Adani wants to invest in airlines: what it means for the Adani Airports IPO",
+  "kind": "short",
+  "cat": "IPO"
+ },
+ {
+  "id": "OO03GSx45WY",
+  "date": "2026-12-02",
+  "title": "Gemini Edibles IPO: Freedom oil's margin rides India's import duty",
+  "kind": "short",
+  "cat": "IPO"
+ },
+ {
+  "id": "ScMQrcDR7eY",
+  "date": "2026-12-01",
+  "title": "MTAR hits a 20% upper circuit on a SpaceX deal it isn't part of",
+  "kind": "short",
+  "cat": "Markets"
+ },
+ {
+  "id": "GLVoyVJYyNg",
+  "date": "2026-12-01",
+  "title": "Infra.Market's IPO without an IPO: the Shalimar Paints merger",
+  "kind": "short",
+  "cat": "IPO"
+ },
+ {
+  "id": "BBidMeKudlU",
+  "date": "2026-11-30",
+  "title": "Ananya Birla's Svatantra Microfin IPO: grew 42% while microfinance shrank 13%",
+  "kind": "short",
+  "cat": "IPO"
+ }
+];
