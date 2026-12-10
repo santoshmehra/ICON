@@ -720,7 +720,7 @@ export function minorityScene(container) {
   // four uses of the money
   const dests = [V(1.35, 0, -1.7), V(4.05, 0, -1.7), V(1.35, 0, 1.45), V(4.05, 0, 1.45)].map((p, k) => {
     const g = new THREE.Group(); g.position.copy(p); g.scale.setScalar(1.25); root.add(g);
-    const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.05, 64), STUDIO ? new THREE.MeshStandardMaterial({ color: LIGHT ? '#e2d8c8' : '#2a2142', roughness: 0.8 }) : new THREE.MeshBasicMaterial({ color: '#1b1236', transparent: true, opacity: 0.9 }));
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.05, 64), STUDIO ? new THREE.MeshStandardMaterial({ color: LIGHT ? '#e3dfee' : '#2a2142', roughness: 0.8 }) : new THREE.MeshBasicMaterial({ color: '#1b1236', transparent: true, opacity: 0.9 }));
     pad.position.y = -0.03; g.add(pad);
     const halo = glowSprite([C.cyan, C.gold, C.violetSoft, C.sky][k], 1.6, 0.2); halo.position.y = 0.35; g.add(halo);
     return { g, halo, k };
@@ -806,7 +806,7 @@ export function majorityScene(container) {
   const pro = wedgeMesh(1.55, share * Math.PI, TAU - share * Math.PI, 0.5, C.violet); pie.add(pro);
   // operations: a platform with meshing gears
   const ops = new THREE.Group(); ops.position.set(3.1, 0, -0.5); root.add(ops);
-  const plat = new THREE.Mesh(new RoundedBoxGeometry(3.0, 0.12, 2.2, 4, 0.05), new THREE.MeshPhysicalMaterial({ color: '#1d1438', roughness: 0.5, clearcoat: 0.5 })); plat.position.y = -0.3; ops.add(plat);
+  const plat = new THREE.Mesh(new RoundedBoxGeometry(3.0, 0.12, 2.2, 4, 0.05), new THREE.MeshPhysicalMaterial({ color: LIGHT ? '#dcd6ee' : '#1d1438', roughness: 0.5, clearcoat: 0.5 })); plat.position.y = -0.3; ops.add(plat);
   const gears = new THREE.Group(); gears.position.set(0, 1.05, -0.55); ops.add(gears);
   const gA = gearMesh(0.62, 0.5, 12, 0.16, C.violetSoft); gears.add(gA);
   const gB = gearMesh(0.45, 0.33, 8, 0.16, C.cyan); gB.position.set(0.98, 0.32, 0); gears.add(gB);

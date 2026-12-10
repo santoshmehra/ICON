@@ -155,7 +155,7 @@ def scene(name, extra_cls='', poster=True):
 
 
 def story(name, tag):
-    return (f'<div class="story-stage dk reveal" data-scene="{name}" style="background-image:url(assets/video/still-{name}.jpg)" aria-hidden="true">'
+    return (f'<div class="story-stage reveal" data-scene="{name}" style="background-image:url(assets/video/still-{name}.jpg)" aria-hidden="true">'
             f'<span class="story-tag">{tag}</span></div>')
 
 
@@ -176,7 +176,7 @@ def page(fname, title, desc, body, feeds=False):
     import re as _re
     def lt(m):
         cls = m.group(1)
-        return m.group(0) if any(k in cls.split() for k in ('journey', 'media-band', 'dk')) else f'<section class="lt {cls}"'
+        return m.group(0) if any(k in cls.split() for k in ('dk',)) else f'<section class="lt {cls}"'
     body = _re.sub(r'<section class="([^"]*)"', lt, body)
     data = ''.join(f'<script src="data/{d}.js?v={VER}"></script>' for d in ('ipos', 'videos', 'insights')) + f'<script src="js/feeds.js?v={VER}"></script>' if feeds else ''
     html = head(title, desc) + nav(fname) + body + FOOT + data + f'<script src="js/icon3d.js?v={VER}"></script>\n</body>\n</html>\n'
@@ -205,7 +205,7 @@ home = f'''
 
 <section class="stats">
   <div class="container">
-    <div class="stat-band dk reveal">
+    <div class="stat-band reveal">
       <div class="stat"><div class="num"><span class="r">₹</span><span data-count="2065">2,065</span><small>Cr</small></div><span class="label">Funds raised so far</span></div>
       <div class="stat"><div class="num"><span data-count="4">4</span></div><span class="label">IPOs successfully listed</span></div>
       <div class="stat"><div class="num"><span class="r">₹</span><span data-count="1800">1,800</span><small>Cr</small></div><span class="label">IPOs pending listing</span></div>
@@ -293,7 +293,7 @@ home = f'''
 
 <section class="section">
   <div class="container">
-    <div class="fund dk reveal">
+    <div class="fund reveal">
       <div class="fund-copy">
         <span class="tag tag-gold">SEBI-Registered AIF</span>
         <h2>ICON Capital Trust</h2>
@@ -460,7 +460,7 @@ ipo = f'''
       <p>A successful IPO is an orchestra of professional groups. Amatya acts on behalf of the company — screening, appointing and coordinating every intermediary so management stays focused on the business.</p>
     </div>
     <div class="conductor">
-      <div class="conductor-stage dk reveal" data-scene="conductor" aria-hidden="true"><span class="hint">Tap a node to see its role</span></div>
+      <div class="conductor-stage reveal" data-scene="conductor" aria-hidden="true"><span class="hint">Tap a node to see its role</span></div>
       <div class="reveal d1" data-acc-group>
         {''.join(f'<div class="acc-item" data-short="{s}"><button class="acc-head"><span class="acc-num">0{i+1}</span><span class="acc-title">{t}</span><span class="acc-plus">+</span></button><div class="acc-body"><div class="acc-body-inner">{d}</div></div></div>' for i, (s, t, d) in enumerate(inter))}
       </div>
@@ -604,7 +604,7 @@ fund = f'''
 
 <section class="stats">
   <div class="container">
-    <div class="stat-band dk reveal">
+    <div class="stat-band reveal">
       <div class="stat"><div class="num"><span class="r">₹</span><span data-count="100">100</span><small>Cr</small></div><span class="label">Fund corpus</span></div>
       <div class="stat"><div class="num">2024</div><span class="label">SEBI registered</span></div>
       <div class="stat"><div class="num">Pre-IPO</div><span class="label">&amp; late-stage focus</span></div>
@@ -755,7 +755,7 @@ about = f'''
       <span class="eyebrow">In Motion</span>
       <h2>ICON Capital in <span class="grad-text">45 seconds</span></h2>
     </div>
-    <div class="film dk reveal">
+    <div class="film reveal">
       <video preload="none" playsinline poster="assets/video/icon-capital-film.jpg"><source src="assets/video/icon-capital-film.mp4" type="video/mp4"></video>
       <button class="film-play" aria-label="Play the film"><span class="ring">{I['play']}</span></button>
     </div>
@@ -793,7 +793,7 @@ media = f'''
       <span class="eyebrow">Brand Film</span>
       <h2>ICON Capital in <span class="grad-text">45 seconds</span></h2>
     </div>
-    <div class="film dk reveal">
+    <div class="film reveal">
       <video preload="none" playsinline poster="assets/video/icon-capital-film.jpg"><source src="assets/video/icon-capital-film.mp4" type="video/mp4"></video>
       <button class="film-play" aria-label="Play the film"><span class="ring">{I['play']}</span></button>
     </div>

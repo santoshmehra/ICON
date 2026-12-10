@@ -23,9 +23,18 @@ export const RENDER_MODE = typeof window !== 'undefined' && !!window.__RENDER_MO
 // visual style: 'night' (glow, star dust) or 'studio-dark' / 'studio-light' (grounded objects, real light and soft shadows)
 export const STYLE = (typeof window !== 'undefined' && window.__ICON_STYLE) || 'studio';
 export const STUDIO = STYLE !== 'night';
-export const LIGHT = STYLE === 'studio-light';
-export const STUDIO_BG = LIGHT ? '#f3eee5' : '#07040d';
-export const STAGE_BG = LIGHT ? '#fbf8f2' : '#110b1d';
+// Light or dark studio is decided per stage: a scene inside a white (.lt) section is lit as a light studio,
+// one in the dark top band (hero) as a dark studio. A render can force either with ?style=studio-light|studio.
+export let LIGHT = STYLE === 'studio-light';
+export const STUDIO_BG = '#07040d';
+export const STAGE_BG = '#110b1d';
+export const LIGHT_BG = '#f6f5fa';
+function stageIsLight(container) {
+  const forced = typeof window !== 'undefined' && window.__ICON_STYLE;
+  if (forced === 'studio-light') return true;
+  if (forced) return false;
+  return !!(container && container.closest && container.closest('.lt') && !container.closest('.dk'));
+}
 const REDUCED = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IS_SMALL = typeof window !== 'undefined' && window.innerWidth < 760;
 
@@ -139,7 +148,8 @@ export function createStage(container, opts = {}) {
     fov = 35, cam = [0, 0, 10], bloom = true, bloomStrength = 0.65, bloomRadius = 0.55,
     bloomThreshold = 0.12, env = false, bg = '#07040d', maxDpr = 1.75, exposure = 1.0, tone = 'aces',
   } = opts;
-  const useBloom = bloom && !STUDIO, bgc = STUDIO ? ((typeof window !== 'undefined' && window.__BG_OVERRIDE) || opts.studioBg || STUDIO_BG) : bg, toneUse = STUDIO ? 'neutral' : tone;
+  LIGHT = STUDIO && stageIsLight(container);
+  const useBloom = bloom && !STUDIO, bgc = STUDIO ? ((typeof window !== 'undefined' && window.__BG_OVERRIDE) || (LIGHT ? LIGHT_BG : (opts.studioBg || STUDIO_BG))) : bg, toneUse = STUDIO ? 'neutral' : tone;
   if (STUDIO) container.classList.add(LIGHT ? 'studio-light' : 'studio-dark');
   const canvas = document.createElement('canvas');
   canvas.className = 'stage-canvas';
@@ -241,7 +251,7 @@ export const smooth = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
 
 // a soft studio: sky/ground fill, one key light casting soft shadows onto an invisible floor
 export function studioRoom(scene, { y = -0.3, size = 60, light = [4, 10, 7], span = 9 } = {}) {
-  scene.add(new THREE.HemisphereLight(0xffffff, LIGHT ? 0xdcd2c2 : 0x2a2140, LIGHT ? 1.15 : 0.95));
+  scene.add(new THREE.HemisphereLight(0xffffff, LIGHT ? 0xd8d3e8 : 0x2a2140, LIGHT ? 1.15 : 0.95));
   if (!LIGHT) { const rim = new THREE.DirectionalLight(0xb9a8ff, 0.9); rim.position.set(-5, 6, -9); scene.add(rim); }
   const sun = new THREE.DirectionalLight(0xffffff, LIGHT ? 1.7 : 1.4); sun.position.set(...light); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); const c = sun.shadow.camera; c.left = -span; c.right = span; c.top = span; c.bottom = -span; c.near = 0.5; c.far = 50;
