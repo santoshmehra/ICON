@@ -1,7 +1,13 @@
 // ICON Capital — 3D scenes (Dec 2026)
-import { THREE, TAU, C, PALETTE, rng, createStage, glowSprite, makePoints, lerp, clamp01, smooth, RENDER_MODE, STUDIO, LIGHT, STAGE_BG, studioRoom, castAll } from './engine.js';
+import { THREE, TAU, C, PALETTE, rng, createStage, glowSprite, makePoints, lerp, clamp01, smooth, RENDER_MODE, STUDIO, LIGHT, STAGE_BG, studioRoom, castAll, LOOK, fineLine, lineInk, lineAccent } from './engine.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import LAND from './land_dots.json';
+// crisp boxes: small chamfer for the glass finish, true edges for the line finish
+const sharpBox = (w, h, d, r = 0.022) => LOOK === 'line' ? new THREE.BoxGeometry(w, h, d) : new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 4, h / 4, d / 4));
+const role = (o, r) => { o.userData.role = r; return o; };
+const LINE = LOOK === 'line';
+// a small violet marker that travels along a flow line
+const marker = (r = 0.07) => role(new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshStandardMaterial({ color: C.violet })), 'accent');
 
 const frac = x => x - Math.floor(x);
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -447,13 +453,13 @@ export function stackScene(container) {
   const holder = new THREE.Group(); scene.add(holder);
   const root = new THREE.Group(); holder.add(root);
   const slabs = [
-    { w: 4.4, d: 2.8, col: C.violet, y: -1.05, name: 'Senior secured debt', emissive: 0.04, op: 1 },
-    { w: 3.8, d: 2.4, col: C.magenta, y: 0, name: 'Private credit · mezzanine &amp; structured', emissive: 0.16, op: 1, hot: true },
-    { w: 3.2, d: 2.0, col: C.cyan, y: 1.05, name: 'Promoter equity · ownership intact', emissive: 0.05, op: 0.85 },
+    { w: 4.4, d: 2.8, col: C.cyan, y: -1.05, name: 'Senior secured debt', emissive: 0.04, op: 1, r: 'stone' },
+    { w: 3.8, d: 2.4, col: C.violet, y: 0, name: 'Private credit · mezzanine &amp; structured', emissive: 0.16, op: 1, hot: true, r: 'accent' },
+    { w: 3.2, d: 2.0, col: C.cyan, y: 1.05, name: 'Promoter equity · ownership intact', emissive: 0.05, op: 1, r: 'neutral' },
   ].map(s => {
-    const m = new THREE.Mesh(new RoundedBoxGeometry(s.w, 0.5, s.d, 6, 0.12), new THREE.MeshPhysicalMaterial({
+    const m = new THREE.Mesh(sharpBox(s.w, 0.5, s.d, 0.03), new THREE.MeshPhysicalMaterial({
       color: s.col, emissive: s.col, emissiveIntensity: s.emissive, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.08, iridescence: 0.35, envMapIntensity: 0.6, transparent: s.op < 1, opacity: s.op }));
-    root.add(m); s.m = m;
+    root.add(m); s.m = m; role(m, s.r);
     const edge = new THREE.Mesh(new RoundedBoxGeometry(s.w + 0.06, 0.53, s.d + 0.06, 4, 0.13), new THREE.MeshBasicMaterial({ color: s.col, transparent: true, opacity: s.hot ? 0.22 : 0.1, blending: THREE.AdditiveBlending, side: THREE.BackSide, depthWrite: false }));
     m.add(edge);
     if (s.hot) { const gl = glowSprite(C.magenta, 5, 0.14); gl.position.z = -1.5; m.add(gl); s.glow = gl; }
@@ -474,6 +480,9 @@ export function stackScene(container) {
     beads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 12, 10), new THREE.MeshStandardMaterial({ color: C.magenta, roughness: 0.35 }), 120); root.add(beads);
     castAll(root); beads.castShadow = false;
   }
+  let sLine = null, sMk = [];
+  if (LINE) { if (beads) beads.visible = false; sLine = fineLine(st, stream.getPoints(90), lineAccent(st.light), { dashed: true, dash: 0.12, gap: 0.1 }); root.add(sLine);
+    sMk = [0, 1].map(() => { const m = marker(0.08); root.add(m); return m; }); }
   const labels = st.labels(slabs.map(s => ({ obj: s.m, pos: V(s.w / 2 + 0.55, 0, 0), html: s.name, className: 'lbl-slab' + (s.hot ? ' on' : ''), anchor: 'left', offset: [26, 0] })));
   const stars = dust(st, st.small ? 500 : 800, 23, { r0: 8, r1: 22, size: 3 }); scene.add(stars); if (STUDIO) stars.visible = false;
   let base = 0, baseY = 0;
@@ -491,6 +500,7 @@ export function stackScene(container) {
       p.set([q.x, q.y + oy * (1 - u), q.z + oz * (1 - u)], i * 3); c.set([col.r, col.g, col.b], i * 3); a[i] = smooth(u / 0.15) * smooth((1 - u) / 0.12) * 0.9;
       if (beads && i < 120) { bp.set(q.x, q.y + oy * (1 - u), q.z + oz * (1 - u)); bs.setScalar(Math.max(0.0001, a[i])); bm.compose(bp, bq, bs); beads.setMatrixAt(i, bm); } }
     if (beads) beads.instanceMatrix.needsUpdate = true;
+    if (sLine) { sLine.material.dashOffset = -t * 0.6; sMk.forEach((m, j) => { const u = frac(t / 3.2 + j / 2); m.position.copy(stream.getPoint(u)); m.scale.setScalar(Math.max(0.001, Math.min(1, smooth(u / 0.15) * smooth((1 - u) / 0.12) * 1.2))); }); }
     g.attributes.position.needsUpdate = g.attributes.color.needsUpdate = g.attributes.aAlpha.needsUpdate = true;
     stars.userData.tick(t, P);
   });
@@ -669,7 +679,7 @@ function wedgeMesh(r, a0, a1, h, color, { emissive = 0.04, full = false } = {}) 
   const s = new THREE.Shape();
   if (full) s.absarc(0, 0, r, 0, TAU, false);
   else { s.moveTo(0, 0); s.absarc(0, 0, r, a0, a1, false); s.lineTo(0, 0); }
-  const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.035, bevelSegments: 4, curveSegments: 96 });
+  const g = new THREE.ExtrudeGeometry(s, LOOK === 'line' ? { depth: h, bevelEnabled: false, curveSegments: 120 } : { depth: h, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.014, bevelSegments: 2, curveSegments: 120 });
   g.rotateX(-Math.PI / 2); g.translate(0, -h / 2, 0); g.computeVertexNormals();
   const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.12, iridescence: 0.25,
     emissive: color, emissiveIntensity: emissive, envMapIntensity: 0.42, transparent: true, opacity: 1 }));
@@ -713,28 +723,29 @@ export function minorityScene(container) {
   if (STUDIO) root.add(studioRoom(scene, { y: -0.3, span: 10 }).floor); else storyLights(scene);
   const pie = new THREE.Group(); pie.position.set(-2.5, 0, 0.1); root.add(pie);
   const sh = 0.2;   // the slice sold
-  const owner = wedgeMesh(1.75, sh * Math.PI, TAU - sh * Math.PI, 0.5, C.violet); pie.add(owner);
-  const slice = wedgeMesh(1.75, -sh * Math.PI, sh * Math.PI, 0.5, C.magenta, { emissive: 0.08 }); pie.add(slice);
+  const owner = role(wedgeMesh(1.75, sh * Math.PI, TAU - sh * Math.PI, 0.5, C.violet), 'accent'); pie.add(owner);
+  const slice = role(wedgeMesh(1.75, -sh * Math.PI, sh * Math.PI, 0.5, C.magenta, { emissive: 0.08 }), 'neutral'); pie.add(slice);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.012, 8, 160), new THREE.MeshBasicMaterial({ color: C.violetSoft, transparent: true, opacity: 0.35 }));
   ring.rotation.x = Math.PI / 2; ring.position.y = -0.24; pie.add(ring);
   // four uses of the money
   const dests = [V(1.35, 0, -1.7), V(4.05, 0, -1.7), V(1.35, 0, 1.45), V(4.05, 0, 1.45)].map((p, k) => {
     const g = new THREE.Group(); g.position.copy(p); g.scale.setScalar(1.25); root.add(g);
     const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.05, 64), STUDIO ? new THREE.MeshStandardMaterial({ color: LIGHT ? '#e3dfee' : '#2a2142', roughness: 0.8 }) : new THREE.MeshBasicMaterial({ color: '#1b1236', transparent: true, opacity: 0.9 }));
-    pad.position.y = -0.03; g.add(pad);
+    pad.position.y = -0.03; role(pad, 'stone'); g.add(pad);
     const halo = glowSprite([C.cyan, C.gold, C.violetSoft, C.sky][k], 1.6, 0.2); halo.position.y = 0.35; g.add(halo);
     return { g, halo, k };
   });
   // growth: rising bars
-  const bars = [0.35, 0.6, 0.95].map((h, j) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.18, h, 0.18).translate(0, h / 2, 0), glossy(C.cyan, 0.15)); m.position.x = (j - 1) * 0.26; dests[0].g.add(m); return m; });
+  const bars = [0.35, 0.6, 0.95].map((h, j) => { const m = role(new THREE.Mesh(new THREE.BoxGeometry(0.18, h, 0.18).translate(0, h / 2, 0), glossy(C.cyan, 0.15)), j === 2 ? 'accent' : 'neutral'); m.position.x = (j - 1) * 0.26; dests[0].g.add(m); return m; });
   // repay loans: a coin stack that lifts away
   const coins = [0, 1, 2, 3].map(j => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.075, 48), glossy(C.gold, 0.12, { metalness: 0.5, transparent: true })); m.position.y = 0.05 + j * 0.085; dests[1].g.add(m); return m; });
-  // capex: a gear
-  const gear = gearMesh(0.42, 0.33, 12, 0.14, C.violetSoft); gear.position.y = 0.5; dests[2].g.add(gear);
+  // capex: a plant — two plain blocks
+  const gear = role(new THREE.Mesh(sharpBox(0.46, 0.62, 0.46).translate(0, 0.31, 0), glossy(C.cyan, 0.04)), 'neutral'); gear.position.set(-0.12, 0, -0.05); dests[2].g.add(gear);
+  const wing = role(new THREE.Mesh(sharpBox(0.34, 0.34, 0.34).translate(0, 0.17, 0), glossy(C.cyan, 0.04)), 'neutral'); wing.position.set(0.3, 0, 0.12); dests[2].g.add(wing);
   // exit early investors: an arrow leaving a ring
   // exit early investors: an arrow walking out through a doorway
   const exitG = new THREE.Group(); exitG.position.y = 0.02; dests[3].g.add(exitG);
-  const doorMat = glossy(C.violetSoft, 0.04);
+  const doorMat = glossy(C.gold, 0.04, { metalness: 0.9 });
   [[-0.3, 0.42, 0, 0.07, 0.84, 0.07], [0.3, 0.42, 0, 0.07, 0.84, 0.07], [0, 0.84, 0, 0.67, 0.07, 0.07]].forEach(([x, y, z, w, h, d]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), doorMat); m.position.set(x, y, z); exitG.add(m); });
   const arrow = new THREE.Group(); arrow.position.y = 0.4; exitG.add(arrow);
   const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.42, 16), glossy(C.sky, 0.1, { transparent: true })); shaft.rotation.z = -Math.PI / 2; arrow.add(shaft);
@@ -760,6 +771,14 @@ export function minorityScene(container) {
     beads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 12, 10), new THREE.MeshStandardMaterial({ color: C.magenta, roughness: 0.35, metalness: 0.1 }), 120);
     root.add(beads); castAll(root); beads.castShadow = false;
   }
+  let flows = null;
+  if (LINE) {
+    if (beads) beads.visible = false;
+    const s0 = pie.position.clone().addScaledVector(slice.userData.dir, 1.85); s0.y = 0.75;
+    flows = dests.map((d, k) => { const e = d.g.position.clone(); e.y = 0.55; const mid = s0.clone().lerp(e, 0.5); mid.y += 1.5;
+      const c = new THREE.QuadraticBezierCurve3(s0, mid, e), ln = fineLine(st, c.getPoints(72), lineAccent(st.light), { dashed: true, dash: 0.1, gap: 0.09, opacity: 0 });
+      root.add(ln); const mk = marker(); root.add(mk); return { c, ln, mk }; });
+  }
   storyFit(st, root, 12.2, { x: -0.2, onNarrow: n => { L.items[1].el.innerHTML = n ? 'Minority stake sold' : 'Minority stake to the investor'; } });
   st.add((t) => {
     root.rotation.y = (root.userData.ry || 0) + 0.06 * Math.sin(TAU * t / P) + st.pointer.sx * 0.08;
@@ -779,10 +798,12 @@ export function minorityScene(container) {
       bp.set(q.x, q.y, q.z); bs.setScalar(Math.max(0.0001, sc)); bm.compose(bp, bq, bs); beads.setMatrixAt(i, bm); }
     if (beads) beads.instanceMatrix.needsUpdate = true;
     const gl = [0, 1, 2, 3].map(k => seg(t, 4.0 + 0.4 * k, 5.2 + 0.4 * k) * (1 - seg(t, 10.0, 11.4)));
+    if (flows) flows.forEach((f, k) => { f.ln.material.opacity = fa * (0.35 + 0.65 * gl[k]); f.ln.material.dashOffset = -t * 0.5; f.ln.visible = fa > 0.01;
+      const u = frac(t / 2.2 + k * 0.23); f.mk.position.copy(f.c.getPoint(u)); f.mk.scale.setScalar(Math.max(0.001, fa * Math.min(1, Math.sin(Math.PI * u) * 3))); });
     dests.forEach((d, k) => { d.halo.material.opacity = 0.12 + 0.6 * gl[k]; d.halo.scale.setScalar(1.3 + 0.9 * gl[k]); });
     bars.forEach((b, j) => { b.scale.y = 0.4 + 0.6 * seg(gl[0], j * 0.2, 0.5 + j * 0.2) + 0.25 * gl[0] * j / 2; });
     coins.forEach((cn, j) => { const lift = j >= 1 ? seg(gl[1], (3 - j) * 0.25, (3 - j) * 0.25 + 0.4) : 0; cn.position.y = 0.05 + j * 0.085 + lift * (0.9 + 0.2 * j); cn.material.opacity = 1 - lift; });
-    gear.rotation.z = TAU * t / P * 2; gear.material.emissiveIntensity = 0.12 + 0.6 * gl[2];
+    gear.material.emissiveIntensity = 0.12 + 0.6 * gl[2]; gear.scale.y = 0.85 + 0.15 * gl[2];
     arrow.position.set(-0.15 + gl[3] * 0.75, 0.4, 0.05); head.material.opacity = shaft.material.opacity = 0.55 + 0.45 * gl[3];
     L.items[1].alpha = seg(out, 0.3, 0.8) * (1 - dis * 0.6);
     gl.forEach((v, k) => { L.items[2 + k].alpha = 0.45 + 0.55 * v; L.items[2 + k].el.classList.toggle('on', v > 0.5); });
@@ -802,59 +823,49 @@ export function majorityScene(container) {
   if (STUDIO) root.add(studioRoom(scene, { y: -0.36, span: 10 }).floor); else storyLights(scene);
   const pie = new THREE.Group(); pie.position.set(-0.4, 0, 0.6); root.add(pie);
   const share = 0.7;
-  const inv = wedgeMesh(1.55, -share * Math.PI, share * Math.PI, 0.5, C.magenta, { emissive: 0.06 }); pie.add(inv);
-  const pro = wedgeMesh(1.55, share * Math.PI, TAU - share * Math.PI, 0.5, C.violet); pie.add(pro);
+  const inv = role(wedgeMesh(1.55, -share * Math.PI, share * Math.PI, 0.5, C.magenta, { emissive: 0.06 }), 'neutral'); pie.add(inv);
+  const pro = role(wedgeMesh(1.55, share * Math.PI, TAU - share * Math.PI, 0.5, C.violet), 'accent'); pie.add(pro);
   // operations: a platform with meshing gears
   const ops = new THREE.Group(); ops.position.set(3.1, 0, -0.5); root.add(ops);
-  const plat = new THREE.Mesh(new RoundedBoxGeometry(3.0, 0.12, 2.2, 4, 0.05), new THREE.MeshPhysicalMaterial({ color: LIGHT ? '#dcd6ee' : '#1d1438', roughness: 0.5, clearcoat: 0.5 })); plat.position.y = -0.3; ops.add(plat);
-  const gears = new THREE.Group(); gears.position.set(0, 1.05, -0.55); ops.add(gears);
-  const gA = gearMesh(0.62, 0.5, 12, 0.16, C.violetSoft); gears.add(gA);
-  const gB = gearMesh(0.45, 0.33, 8, 0.16, C.cyan); gB.position.set(0.98, 0.32, 0); gears.add(gB);
-  const gC = gearMesh(0.53, 0.41, 10, 0.16, C.magenta); gC.position.set(-0.86, -0.52, 0); gears.add(gC);
+  const plat = role(new THREE.Mesh(sharpBox(3.0, 0.1, 2.2), new THREE.MeshPhysicalMaterial({ color: LIGHT ? '#dcd6ee' : '#1d1438', roughness: 0.5, clearcoat: 0.5 })), 'stone'); plat.position.y = -0.3; ops.add(plat);
+  // board, management, operations: three columns that rise as the investor takes charge
+  const gears = new THREE.Group(); gears.position.set(0, -0.25, -0.55); ops.add(gears);
+  const col3 = (x, h) => { const m = role(new THREE.Mesh(sharpBox(0.42, h, 0.42).translate(0, h / 2, 0), glossy(C.cyan, 0.04)), 'neutral'); m.position.x = x; gears.add(m); return m; };
+  const gA = col3(-0.75, 1.1), gB = col3(0, 1.6), gC = col3(0.75, 1.3);
   const opsGlow = glowSprite(C.magenta, 3.2, 0.15); opsGlow.position.set(0, 1.0, -0.8); ops.add(opsGlow);
   // the promoter's calm place, under a setting sun
   const calm = new THREE.Group(); calm.position.set(-3.7, 1.0, -1.7); root.add(calm);
   const sun = glowSprite(C.gold, 4.2, 0.2); sun.position.set(-0.3, 0.6, -1.4); calm.add(sun);
   const sunCore = glowSprite(new THREE.Color('#ffe6b0'), 1.1, 0.35); sunCore.position.copy(sun.position); calm.add(sunCore);
-  const isle = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.25, 0.08, 72), new THREE.MeshPhysicalMaterial({ color: '#3a2a1e', emissive: C.gold, emissiveIntensity: 0.12, roughness: 0.4, transparent: true, opacity: 0.85 }));
+  const isle = role(new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 0.06, 96), new THREE.MeshPhysicalMaterial({ color: '#3a2a1e', emissive: C.gold, emissiveIntensity: 0.12, roughness: 0.4, transparent: true, opacity: 0.85 })), 'stone');
   isle.position.y = -0.3; calm.add(isle);
   if (STUDIO) {
     sun.visible = sunCore.visible = opsGlow.visible = false;
-    isle.material = new THREE.MeshStandardMaterial({ color: LIGHT ? '#d6b98f' : '#6b5238', roughness: 0.7 });
-    // a lounge chair: the promoter steps back
-    const wood = new THREE.MeshStandardMaterial({ color: '#8a6a48', roughness: 0.6 }), cushion = new THREE.MeshStandardMaterial({ color: '#f7f2ea', roughness: 0.9 });
-    const chair = new THREE.Group(); chair.position.set(0.5, -0.26, -0.15); chair.rotation.y = -0.5; calm.add(chair);
-    const seatC = new THREE.Mesh(new RoundedBoxGeometry(0.95, 0.12, 0.62, 3, 0.05), cushion); seatC.position.set(0, 0.36, 0.1); seatC.rotation.x = -0.12; chair.add(seatC);
-    const backC = new THREE.Mesh(new RoundedBoxGeometry(0.95, 0.75, 0.12, 3, 0.05), cushion); backC.position.set(0, 0.68, -0.28); backC.rotation.x = -0.45; chair.add(backC);
-    [[-0.42, 0.3], [0.42, 0.3], [-0.42, -0.3], [0.42, -0.3]].forEach(([x, z]) => { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.34, 10), wood); l.position.set(x, 0.17, z); chair.add(l); });
-    [[-0.5], [0.5]].forEach(([x]) => { const a = new THREE.Mesh(new RoundedBoxGeometry(0.07, 0.07, 0.7, 2, 0.02), wood); a.position.set(x, 0.52, 0.05); chair.add(a); });
-    const plant = new THREE.Group(); plant.position.set(-0.75, -0.26, -0.55); calm.add(plant);
-    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.3, 24), new THREE.MeshStandardMaterial({ color: '#f1ebe1', roughness: 0.8 })); pot.position.y = 0.15; plant.add(pot);
-    [0, 1, 2, 3, 4].forEach(i => { const lf = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), new THREE.MeshStandardMaterial({ color: '#5f8f6a', roughness: 0.8 })); lf.scale.set(0.7, 1.5, 0.5); lf.position.set(Math.cos(i * 1.26) * 0.1, 0.45 + (i % 2) * 0.1, Math.sin(i * 1.26) * 0.1); lf.rotation.z = Math.cos(i * 1.26) * 0.5; plant.add(lf); });
+    isle.material = new THREE.MeshStandardMaterial({ color: LIGHT ? '#dfe0e6' : '#3a3946', roughness: 0.6 });
   }
   const invHome = new THREE.Vector3(), proHome = new THREE.Vector3();
-  const invTarget = V(2.7, 0.05, 0.25).sub(pie.position), proTarget = calm.position.clone().add(STUDIO ? V(-0.55, 0.0, 0.45) : V(0, 0, 0)).sub(pie.position);
+  const invTarget = V(2.7, 0.05, 0.25).sub(pie.position), proTarget = calm.position.clone().add(STUDIO ? V(0, -0.62, 0) : V(0, 0, 0)).sub(pie.position);
   const L = st.labels([
     { obj: pie, pos: V(0, 0.55, 1.75), html: 'Promoter-owned company', className: 'lbl-dest' },
     { obj: inv, pos: V(0.8, 0.45, 0.2), html: 'Investor takes the majority', className: 'lbl-dest hot' },
-    { obj: ops, pos: V(0, 2.05, -0.55), html: 'The investor runs the show — board, management, operations', className: 'lbl-dest' },
+    { obj: ops, pos: V(0, 1.85, -0.55), html: 'The investor runs the show — board, management, operations', className: 'lbl-dest' },
     { obj: calm, pos: V(0, -0.15, 1.0), html: 'Promoter steps back from day-to-day · keeps a rollover stake', className: 'lbl-dest' },
   ]);
   const stars = dust(st, 420, 93, { r0: 8, r1: 20, size: 2.6 }); scene.add(stars);
   if (STUDIO) { stars.visible = false; castAll(root); }
-  storyFit(st, root, 12.6, { x: 0.35, y: -1.1, onNarrow: n => { gears.rotation.y = n ? Math.PI / 2 : 0;
+  storyFit(st, root, 12.6, { x: 0.35, y: -1.1, onNarrow: n => { gears.rotation.y = 0;
     L.items[2].el.innerHTML = n ? 'Investor runs the show' : 'The investor runs the show — board, management, operations';
     L.items[3].el.innerHTML = n ? 'Promoter steps back' : 'Promoter steps back from day-to-day · keeps a rollover stake'; } });
   st.add((t) => {
     root.rotation.y = (root.userData.ry || 0) + 0.05 * Math.sin(TAU * t / P) + st.pointer.sx * 0.08;
     const m1 = seg(t, 1.4, 3.6) * (1 - seg(t, 11.6, 13.4));
     const m2 = seg(t, 3.8, 6.0) * (1 - seg(t, 11.2, 13.0));
-    inv.position.copy(invHome).lerp(invTarget, m1); inv.position.y += Math.sin(Math.PI * m1) * 0.6;
-    pro.position.copy(proHome).lerp(proTarget, m2); pro.position.y += Math.sin(Math.PI * m2) * 0.5 + m2 * 0.05 * Math.sin(TAU * t / P * 3);
+    inv.position.copy(invHome).lerp(invTarget, m1); inv.position.y += Math.sin(Math.PI * m1) * 0.2;
+    pro.position.copy(proHome).lerp(proTarget, m2); pro.position.y += Math.sin(Math.PI * m2) * 0.15;
     pro.scale.setScalar(1 - (STUDIO ? 0.35 : 0.12) * m2); pro.rotation.y = m2 * 0.6;
     const run = seg(t, 2.8, 3.8) * (1 - seg(t, 11.6, 12.6));
     const ang = TAU * t / P * 2;
-    gA.rotation.z = ang; gB.rotation.z = -ang * 12 / 8 + 0.2; gC.rotation.z = -ang * 12 / 10 + 0.15;
+    [gA, gB, gC].forEach((g, k) => { g.scale.y = 0.35 + 0.65 * seg(run, k * 0.15, 0.55 + k * 0.15); });
     [gA, gB, gC].forEach(g => { g.material.emissiveIntensity = 0.1 + 0.55 * run; });
     opsGlow.material.opacity = 0.08 + 0.35 * run;
     sun.material.opacity = 0.12 + 0.3 * m2; sunCore.material.opacity = 0.2 + 0.5 * m2;
@@ -878,17 +889,17 @@ export function creditScene(container) {
   const root = new THREE.Group(); holder.add(root); storyLights(scene);
   // the company: a whole pie, 100% promoter-owned, inside a shield ring
   const co = new THREE.Group(); co.position.set(1.6, 0, 0.2); root.add(co);
-  const pie = wedgeMesh(1.55, 0, TAU, 0.5, C.violet, { full: true, emissive: 0.08 }); co.add(pie);
+  const pie = role(wedgeMesh(1.55, 0, TAU, 0.5, C.violet, { full: true, emissive: 0.08 }), 'accent'); co.add(pie);
   const shield = new THREE.Mesh(new THREE.TorusGeometry(1.95, 0.03, 12, 180), new THREE.MeshBasicMaterial({ color: C.cyan.clone().multiplyScalar(1.4), transparent: true, opacity: 0.8 }));
   shield.rotation.x = Math.PI / 2; shield.position.y = 0.02; co.add(shield);
   const shield2 = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.008, 8, 180), new THREE.MeshBasicMaterial({ color: C.cyan, transparent: true, opacity: 0.4 }));
   shield2.rotation.x = Math.PI / 2; co.add(shield2);
   // growth on the company: bars rise from the pie
   const H = [0.7, 1.05, 1.45, 1.9];
-  const bars = H.map((h, j) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1, 0.24).translate(0, 0.5, 0), glossy(C.cyan.clone().lerp(C.magenta, j / 3), 0.18)); m.position.set(-0.6 + j * 0.4, 0.27, -0.15 + (j % 2) * 0.25); co.add(m); return m; });
+  const bars = H.map((h, j) => { const m = role(new THREE.Mesh(new THREE.BoxGeometry(0.24, 1, 0.24).translate(0, 0.5, 0), glossy(C.cyan.clone().lerp(C.magenta, j / 3), 0.18)), 'neutral'); m.position.set(-0.6 + j * 0.4, 0.27, -0.15 + (j % 2) * 0.25); co.add(m); return m; });
   // the lender: credit funds
   const lender = new THREE.Group(); lender.position.set(-3.6, 0, -0.6); root.add(lender);
-  const slabs = [0, 1, 2].map(j => { const m = new THREE.Mesh(new RoundedBoxGeometry(1.5, 0.2, 1.1, 4, 0.06), glossy(j === 1 ? C.violetSoft : C.cyan, 0.03)); m.position.y = j * 0.3; lender.add(m); return m; });
+  const slabs = [0, 1, 2].map(j => { const m = role(new THREE.Mesh(sharpBox(1.5, 0.2, 1.1), glossy(j === 1 ? C.violetSoft : C.cyan, 0.03)), j === 1 ? 'accent' : 'neutral'); m.position.y = j * 0.3; lender.add(m); return m; });
   const lGlow = glowSprite(C.cyan, 2.6, 0.08); lGlow.position.y = 0.4; lender.add(lGlow);
   // flows
   const inflow = new THREE.QuadraticBezierCurve3(V(-3.6, 0.85, -0.6), V(-1.0, 3.2, -0.6), V(1.6, 0.6, 0.0));
@@ -903,10 +914,17 @@ export function creditScene(container) {
   if (STUDIO) {
     const room = studioRoom(scene, { y: -0.3, span: 9 }); holder.add(room.floor);
     lGlow.visible = inP.visible = rep.visible = shield2.visible = false;
-    shield.material = new THREE.MeshStandardMaterial({ color: C.cyan, roughness: 0.3, metalness: 0.1 });
+    shield.material = new THREE.MeshStandardMaterial({ color: '#c9a86a', roughness: 0.3, metalness: 0.9 }); role(shield, 'gold');
     inTrack.material.opacity = 0.4; outTrack.material.opacity = 0.4;
     beads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 12, 10), new THREE.MeshStandardMaterial({ color: C.cyan, roughness: 0.35 }), 120); root.add(beads);
     castAll(root); beads.castShadow = false;
+  }
+  let inLine = null, outLine = null, inMk = [];
+  if (LINE) {
+    if (beads) beads.visible = false; inTrack.visible = outTrack.visible = false;
+    inLine = fineLine(st, inflow.getPoints(80), lineAccent(st.light), { dashed: true, dash: 0.12, gap: 0.1 }); root.add(inLine);
+    outLine = fineLine(st, outflow.getPoints(80), lineInk(st.light), { dashed: true, dash: 0.06, gap: 0.1, opacity: 0.6 }); root.add(outLine);
+    inMk = [0, 1, 2].map(() => { const m = marker(); root.add(m); return m; });
   }
   const L = st.labels([
     { obj: lender, pos: V(0, -0.15, 0.95), html: 'Private credit funds · CAT-II AIFs', className: 'lbl-dest' },
@@ -929,6 +947,8 @@ export function creditScene(container) {
     g.attributes.position.needsUpdate = g.attributes.color.needsUpdate = g.attributes.aAlpha.needsUpdate = true;
     if (beads) { for (let i = 0; i < 120; i++) { const [ph, oy, oz] = ind[i], u = frac(ph + t / 1.6), q = inflow.getPoint(u), sc = fin * Math.min(1, Math.sin(Math.PI * u) * 2.5);
       bp.set(q.x, q.y + oy * Math.sin(Math.PI * u), q.z + oz * Math.sin(Math.PI * u)); bs.setScalar(Math.max(0.0001, sc)); bm.compose(bp, bq, bs); beads.setMatrixAt(i, bm); } beads.instanceMatrix.needsUpdate = true; }
+    if (inLine) { inLine.material.opacity = 0.2 + 0.8 * fin; inLine.material.dashOffset = -t * 0.6;
+      inMk.forEach((m, j) => { const u = frac(t / 1.6 + j / 3); m.position.copy(inflow.getPoint(u)); m.scale.setScalar(Math.max(0.001, fin * Math.min(1, Math.sin(Math.PI * u) * 3))); }); }
     const shrink = seg(t, 11.0, 11.9);
     bars.forEach((b, j) => { const gr = seg(t, 2.2 + 0.45 * j, 4.2 + 0.45 * j); b.scale.y = lerp(lerp(0.12, H[j], gr), 0.12, shrink); });
     const fo = seg(t, 6.0, 6.6) * (1 - seg(t, 10.6, 11.2));
@@ -936,6 +956,7 @@ export function creditScene(container) {
     for (let i = 0; i < NR; i++) { const u = frac(t / 1.2 + i / NR), q = outflow.getPoint(u); rp.set([q.x, q.y, q.z], i * 3); rc.set([C.gold.r, C.gold.g, C.gold.b], i * 3); ra[i] = 0.6 * fo * Math.sin(Math.PI * u);
       coins[i].position.copy(q); coins[i].position.y += 0.12; coins[i].material.opacity = fo * Math.min(1, Math.sin(Math.PI * u) * 2); coins[i].visible = coins[i].material.opacity > 0.01; coins[i].rotation.y = u * TAU; }
     rg.attributes.position.needsUpdate = rg.attributes.color.needsUpdate = rg.attributes.aAlpha.needsUpdate = true;
+    if (outLine) { outLine.material.opacity = 0.15 + 0.6 * fo; outLine.material.dashOffset = -t * 0.4; }
     const pulse = 0.5 + 0.5 * Math.sin(TAU * t / P * 3);
     if (!STUDIO) shield.material.opacity = 0.55 + 0.35 * pulse; shield2.scale.setScalar(1 + 0.03 * pulse);
     lGlow.material.opacity = 0.14 + 0.3 * fo * (0.5 + 0.5 * Math.sin(TAU * t / 1.2));
@@ -956,20 +977,18 @@ function journeySteps(container) {
   const { scene, camera } = st; camera.lookAt(0, 0.8, 0);
   const P = 10, world = new THREE.Group(); scene.add(world);
   const room = studioRoom(scene, { y: 0, span: 9, light: [-3, 11, 7] }); world.add(room.floor);
-  const steps = [{ x: -3.0, h: 0.55, col: C.cyan, name: 'Readiness' }, { x: 0, h: 1.25, col: C.violet, name: 'Filing' }, { x: 3.0, h: 1.95, col: C.magenta, name: 'Listing' }];
-  steps.forEach(s => { s.m = new THREE.Mesh(new RoundedBoxGeometry(2.7, s.h, 2.3, 5, 0.08), glossy(s.col, 0.03)); s.m.position.set(s.x, s.h / 2, 0); world.add(s.m); });
-  // the listing bell on the top step
-  const gold = new THREE.MeshPhysicalMaterial({ color: C.gold, metalness: 0.85, roughness: 0.25, clearcoat: 0.6, side: THREE.DoubleSide });
-  const bellG = new THREE.Group(); bellG.position.set(3.55, 1.95, -0.6); world.add(bellG);
-  [-0.42, 0.42].forEach(x => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.35, 12), gold); p.position.set(x, 0.675, 0); bellG.add(p); });
-  const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.9, 12), gold); bar.rotation.z = Math.PI / 2; bar.position.y = 1.35; bellG.add(bar);
-  const prof = [[0, 0], [0.07, 0], [0.11, -0.05], [0.14, -0.18], [0.17, -0.31], [0.23, -0.41], [0.29, -0.47], [0.3, -0.5], [0, -0.5]].map(([r, y]) => new THREE.Vector2(r, y));
-  const swing = new THREE.Group(); swing.position.y = 1.32; bellG.add(swing);
-  swing.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 48), gold));
+  const steps = [{ x: -3.0, h: 0.55, col: C.cyan, name: 'Readiness', r: 'neutral' }, { x: 0, h: 1.25, col: C.cyan, name: 'Filing', r: 'neutral' }, { x: 3.0, h: 1.95, col: C.violet, name: 'Listing', r: 'accent' }];
+  steps.forEach(s => { s.m = role(new THREE.Mesh(sharpBox(2.7, s.h, 2.3), glossy(s.col, 0.03)), s.r); s.m.position.set(s.x, s.h / 2, 0); world.add(s.m); });
+  // the listing mast on the top step: a ring rises up it when the company lists
+  const brass = new THREE.MeshPhysicalMaterial({ color: C.gold, metalness: 0.9, roughness: 0.3 });
+  const mast = new THREE.Group(); mast.position.set(4.05, 1.95, -0.75); world.add(mast);
+  const pole = role(new THREE.Mesh(sharpBox(0.07, 2.1, 0.07, 0.01), brass), 'gold'); pole.position.y = 1.05; mast.add(pole);
+  const foot = role(new THREE.Mesh(sharpBox(0.42, 0.05, 0.42, 0.01), brass), 'gold'); foot.position.y = 0.025; mast.add(foot);
+  const marker = role(new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.022, 12, 96), brass), 'gold'); marker.rotation.x = Math.PI / 2; mast.add(marker);
   // the company, moving up the steps
   const puck = new THREE.Group(); world.add(puck);
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.22, 48), glossy(new THREE.Color('#ffffff'), 0.0)); body.position.y = 0.11; puck.add(body);
-  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.03, 48), glossy(C.violet, 0.05)); cap.position.y = 0.235; puck.add(cap);
+  const body = role(new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.2, 64), glossy(new THREE.Color('#ffffff'), 0.0)), 'stone'); body.position.y = 0.1; puck.add(body);
+  const cap = role(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.03, 64), glossy(C.violet, 0.05)), 'accent'); cap.position.y = 0.215; puck.add(cap);
   castAll(world);
   const spot = i => V(steps[i].x - (i === 2 ? 0.55 : 0.2), steps[i].h, 0.35);
   const L = st.labels([
@@ -984,15 +1003,15 @@ function journeySteps(container) {
     const u = scrollMode ? lerp(0.0, 0.9, container._progress) : frac(t / P);
     let pos, at = 0;
     if (u < ph[0][1]) { pos = spot(0); at = 0; }
-    else if (u < ph[1][1]) { const e = smooth((u - ph[1][0]) / 0.16); pos = spot(0).lerp(spot(1), e); pos.y += Math.sin(Math.PI * e) * 0.9; at = e > 0.5 ? 1 : 0; }
+    else if (u < ph[1][1]) { const e = smooth((u - ph[1][0]) / 0.16); pos = spot(0).lerp(spot(1), e); pos.y += Math.sin(Math.PI * e) * 0.3; at = e > 0.5 ? 1 : 0; }
     else if (u < ph[2][1]) { pos = spot(1); at = 1; }
-    else if (u < ph[3][1]) { const e = smooth((u - ph[3][0]) / 0.16); pos = spot(1).lerp(spot(2), e); pos.y += Math.sin(Math.PI * e) * 0.9; at = e > 0.5 ? 2 : 1; }
+    else if (u < ph[3][1]) { const e = smooth((u - ph[3][0]) / 0.16); pos = spot(1).lerp(spot(2), e); pos.y += Math.sin(Math.PI * e) * 0.3; at = e > 0.5 ? 2 : 1; }
     else { pos = spot(2); at = 2; }
     puck.position.copy(pos);
     const fade = scrollMode ? 1 : (1 - seg(u, 0.93, 0.985)) * seg(u, 0.0, 0.02);
     puck.scale.setScalar(Math.max(0.001, scrollMode ? 1 : (u < 0.03 ? smooth(u / 0.03) : fade)));
     const ring = u > 0.66 ? seg(u, 0.66, 0.7) * (scrollMode ? 1 : 1 - seg(u, 0.9, 0.95)) : 0;
-    swing.rotation.z = ring * 0.32 * Math.sin(t * 7);
+    marker.position.y = lerp(0.12, 1.95, smooth(ring));
     steps.forEach((s, i) => { s.m.material.emissiveIntensity = i === at ? 0.16 : 0.03; L.items[i].el.classList.toggle('on', i === at); L.items[i].alpha = i === at ? 1 : 0.7; });
     if (scrollMode) { camera.position.set(lerp(-0.4, 0.4, container._progress) + st.pointer.sx * 0.3, 3.6 + st.pointer.sy * 0.2, 12.6); }
     else { camera.position.set(0.6 * Math.sin(TAU * t / P) + st.pointer.sx * 0.3, 3.6 + st.pointer.sy * 0.2, 12.6); }
@@ -1011,33 +1030,36 @@ function roundTable(container) {
   const N = names.length;
   const root = new THREE.Group(); scene.add(root);
   studioRoom(scene, { y: 0, span: 7, light: [3, 11, 6] });
-  const lacquer = new THREE.MeshPhysicalMaterial({ color: '#2a0f55', roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.6 });
-  const top = new THREE.Mesh(new THREE.CylinderGeometry(2.25, 2.25, 0.12, 96), lacquer); top.position.y = 0.78; root.add(top);
-  const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.45, 0.72, 32), lacquer); ped.position.y = 0.36; root.add(ped);
-  const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.05, 48), lacquer); foot.position.y = 0.025; root.add(foot);
+  const lacquer = new THREE.MeshPhysicalMaterial({ color: '#2a2a33', roughness: 0.3, metalness: 0.5, envMapIntensity: 0.6 });
+  const top = role(new THREE.Mesh(new THREE.CylinderGeometry(2.25, 2.25, 0.08, 128), lacquer), 'dark'); top.position.y = 0.78; root.add(top);
+  const ped = role(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.74, 48), lacquer), 'dark'); ped.position.y = 0.37; root.add(ped);
+  const foot = role(new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.04, 96), lacquer), 'dark'); foot.position.y = 0.02; root.add(foot);
   // the company at the centre of the table
-  const co = new THREE.Mesh(new RoundedBoxGeometry(0.9, 0.34, 0.9, 4, 0.06), glossy(new THREE.Color('#ffffff'), 0)); co.position.y = 1.01; root.add(co);
-  const coTop = new THREE.Mesh(new RoundedBoxGeometry(0.6, 0.05, 0.6, 3, 0.02), glossy(C.violet, 0.05)); coTop.position.y = 1.2; root.add(coTop);
+  const co = role(new THREE.Mesh(sharpBox(0.9, 0.3, 0.9), glossy(new THREE.Color('#ffffff'), 0)), 'neutral'); co.position.y = 0.97; root.add(co);
+  const coTop = role(new THREE.Mesh(sharpBox(0.6, 0.04, 0.6, 0.01), glossy(C.violet, 0.05)), 'accent'); coTop.position.y = 1.14; root.add(coTop);
   const cushion = new THREE.MeshStandardMaterial({ color: '#f7f2ea', roughness: 0.85 });
   const legMat = new THREE.MeshStandardMaterial({ color: '#3a3550', roughness: 0.5, metalness: 0.4 });
   const R = 2.95, chairs = [];
-  const mkChair = (col) => {
+  // each seat is a slim upright panel facing the table
+  const mkChair = (col, r) => {
     const c = new THREE.Group();
-    const seatM = new THREE.Mesh(new RoundedBoxGeometry(0.62, 0.1, 0.56, 3, 0.03), cushion); seatM.position.y = 0.5; c.add(seatM);
-    const back = new THREE.Mesh(new RoundedBoxGeometry(0.62, 0.66, 0.09, 3, 0.03), glossy(col, 0.03)); back.position.set(0, 0.86, -0.25); c.add(back);
-    [[-0.25, 0.22], [0.25, 0.22], [-0.25, -0.22], [0.25, -0.22]].forEach(([x, z]) => { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.48, 8), legMat); l.position.set(x, 0.24, z); c.add(l); });
+    const base = role(new THREE.Mesh(sharpBox(0.62, 0.04, 0.22, 0.01), legMat), 'dark'); base.position.y = 0.02; c.add(base);
+    const back = role(new THREE.Mesh(sharpBox(0.62, 0.82, 0.05, 0.012), glossy(col, 0.03)), r); back.position.set(0, 0.45, 0); c.add(back);
     c.userData.back = back; return c;
   };
-  const head = mkChair(C.gold); head.position.set(0, 0, R); head.lookAt(0, 0, 0); root.add(head);
-  for (let i = 0; i < N; i++) { const th = ((i + 1) / (N + 1)) * TAU; const c = mkChair([C.cyan, C.violet, C.magenta][i % 3]); c.position.set(Math.sin(th) * R, 0, Math.cos(th) * R); c.lookAt(0, 0, 0); root.add(c); chairs.push(c); }
+  const head = mkChair(C.violet, 'accent'); head.position.set(0, 0, R); head.lookAt(0, 0, 0); root.add(head);
+  for (let i = 0; i < N; i++) { const th = ((i + 1) / (N + 1)) * TAU; const c = mkChair(C.cyan, 'neutral'); c.position.set(Math.sin(th) * R, 0, Math.cos(th) * R); c.lookAt(0, 0, 0); root.add(c); chairs.push(c); }
   const lines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ vertexColors: true }));
   { const pts = [], cols = []; chairs.forEach((c, i) => { const d = c.position.clone().setY(0).normalize().multiplyScalar(1.9); pts.push(0, 0.85, 1.9, d.x, 0.85, d.z); const col = new THREE.Color('#b9aee0'); cols.push(col.r, col.g, col.b, col.r, col.g, col.b); });
     lines.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); lines.geometry.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); }
   root.add(lines);
+  let spokes = null;
+  if (LINE) { lines.visible = false;
+    spokes = chairs.map(c => { const d = c.position.clone().setY(0).normalize(); const ln = fineLine(st, [V(d.x * 0.62, 0.84, d.z * 0.62), V(d.x * 2.05, 0.84, d.z * 2.05)], lineInk(st.light), { opacity: 0.3 }); root.add(ln); return ln; }); }
   castAll(root);
   const L = st.labels([
-    ...names.map((n, i) => ({ obj: chairs[i], pos: V(0, 1.45, -0.25), html: `<span>0${i + 1}</span>${n}`, className: 'lbl-node', onClick: () => window.__openAcc && window.__openAcc(i) })),
-    { obj: head, pos: V(0, 1.45, -0.25), html: 'Amatya · conducts', className: 'lbl-dest hot' },
+    ...names.map((n, i) => ({ obj: chairs[i], pos: V(0, 1.2, 0), html: `<span>0${i + 1}</span>${n}`, className: 'lbl-node', onClick: () => window.__openAcc && window.__openAcc(i) })),
+    { obj: head, pos: V(0, 1.2, 0), html: 'Amatya · conducts', className: 'lbl-dest hot' },
     { obj: co, pos: V(0, 0.55, 0), html: 'Your company', className: 'lbl-dest' },
   ]);
   let hot = -1; window.__conductorHighlight = i => { hot = i; };
@@ -1045,7 +1067,9 @@ function roundTable(container) {
   st.onResize.push(place); place();
   st.add((t) => {
     root.rotation.y = 0.1 * Math.sin(TAU * t / 24) + st.pointer.sx * 0.12;
-    chairs.forEach((c, i) => { const on = hot === i; c.position.y = lerp(c.position.y, on ? 0.18 : 0, 0.15); c.userData.back.material.emissiveIntensity = on ? 0.3 : 0.03; L.items[i].el.classList.toggle('on', on); });
+    const cur = hot >= 0 ? hot : (LINE ? Math.floor(t / 1.8) % N : -1);
+    chairs.forEach((c, i) => { const on = cur === i; c.position.y = RENDER_MODE ? (on ? 0.14 : 0) : lerp(c.position.y, on ? 0.14 : 0, 0.15); c.userData.back.material.emissiveIntensity = on ? 0.3 : 0.03; L.items[i].el.classList.toggle('on', on);
+      if (spokes) { const m = spokes[i].material; m.color.copy(on ? lineAccent(st.light) : lineInk(st.light)); m.opacity = on ? 1 : 0.3; } });
   });
   return st;
 }
@@ -1064,14 +1088,15 @@ function funnelStudio(container) {
     { y: -1.75, r: 0.56, col: C.gold, txt: '<b>8–10</b> co-investments' },
   ];
   const profile = y => { if (y >= lv[0].y) return lv[0].r + (y - lv[0].y) * 0.5; for (let i = 0; i < 3; i++) if (y >= lv[i + 1].y) return lerp(lv[i + 1].r, lv[i].r, (y - lv[i + 1].y) / (lv[i].y - lv[i + 1].y)); return Math.max(0.12, lv[3].r + (y - lv[3].y) * 0.4); };
-  lv.forEach(l => { const ring = new THREE.Mesh(new THREE.TorusGeometry(l.r, 0.05, 16, 160), glossy(l.col, 0.04, l.col === C.gold ? { metalness: 0.7 } : {})); ring.rotation.x = Math.PI / 2; ring.position.y = l.y; root.add(ring); });
+  lv.forEach((l, k) => { const ring = role(new THREE.Mesh(new THREE.TorusGeometry(l.r, 0.03, 16, 200), glossy(l.col, 0.04, l.col === C.gold ? { metalness: 0.7 } : {})), k === 3 ? 'accent' : 'stone'); ring.rotation.x = Math.PI / 2; ring.position.y = l.y; root.add(ring); });
   const lathePts = []; for (let y = -2.7; y <= 2.6; y += 0.1) lathePts.push(new THREE.Vector2(profile(y), y));
-  const glass = new THREE.Mesh(new THREE.LatheGeometry(lathePts, 72), new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: 0.16, roughness: 0.1, side: THREE.DoubleSide, depthWrite: false })); root.add(glass);
-  const tray = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.6, 0.14, 64), new THREE.MeshPhysicalMaterial({ color: C.gold, metalness: 0.8, roughness: 0.28 })); tray.position.y = -2.95; root.add(tray);
-  const N = 180, beads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 12, 10), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.35 }), N); root.add(beads);
+  const glass = role(new THREE.Mesh(new THREE.LatheGeometry(lathePts, 72), new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: 0.16, roughness: 0.1, side: THREE.DoubleSide, depthWrite: false })), 'veil'); root.add(glass);
+  const tray = role(new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.08, 96), new THREE.MeshPhysicalMaterial({ color: C.gold, metalness: 0.8, roughness: 0.28 })), 'accent'); tray.position.y = -2.95; root.add(tray);
+  const N = LINE ? 150 : 180, beads = role(new THREE.InstancedMesh(new THREE.SphereGeometry(LINE ? 0.034 : 0.055, 12, 10), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.35 }), N), 'beads'); root.add(beads);
+  const BEAD = new THREE.Color(LINE ? (st.light ? '#8e8aa6' : '#9e98c0') : '#c3c8d4'), BEAD_HOT = new THREE.Color(LINE ? (st.light ? '#5b3bf0' : '#a995ff') : '#7a5cff');
   const R = rng(5), pd = Array.from({ length: N }, (_, i) => ({ s0: frac(i * 0.6180339887), ph: R() * TAU, rf: 0.7 + R() * 0.3, surv: i < 10 ? 4 : i < 20 ? 3 : i < 40 ? 2 : 1 }));
   const bm = new THREE.Matrix4(), bq = new THREE.Quaternion(), bs = new THREE.Vector3(), bp = new THREE.Vector3(), cc = new THREE.Color();
-  for (let i = 0; i < N; i++) beads.setColorAt(i, C.violetSoft);
+  for (let i = 0; i < N; i++) beads.setColorAt(i, BEAD);
   castAll(root); glass.castShadow = false; glass.receiveShadow = false; beads.castShadow = false;
   const labels = st.labels(lv.map(l => ({ obj: root, pos: V(l.r + 0.08, l.y, 0), html: l.txt, className: 'lbl-funnel', anchor: 'left', offset: [16, 0] })));
   let base = 0, baseY = 0;
@@ -1085,11 +1110,55 @@ function funnelStudio(container) {
       const th = d.ph + s * TAU * 1.4, dieY = d.surv >= 4 ? -99 : lv[d.surv].y;
       let al = smooth((2.9 - y) / 0.4); if (y < dieY + 0.35) al *= smooth((y - dieY + 0.25) / 0.6);
       bp.set(Math.cos(th) * r, y, Math.sin(th) * r); bs.setScalar(Math.max(0.0001, al * (d.surv === 4 ? 1.35 : 1))); bm.compose(bp, bq, bs); beads.setMatrixAt(i, bm);
-      cc.copy(d.surv === 4 && y < lv[2].y ? C.gold : (y > lv[1].y ? C.violetSoft : y > lv[2].y ? C.cyan : C.magenta)); beads.setColorAt(i, cc);
+      cc.copy(d.surv === 4 && y < lv[2].y ? BEAD_HOT : BEAD); beads.setColorAt(i, cc);
     }
     beads.instanceMatrix.needsUpdate = true; beads.instanceColor.needsUpdate = true;
   });
   return st;
 }
 
-export const SCENES = { icon: iconScene, journey: journeyScene, orbit: orbitScene, conductor: conductorScene, network: networkScene, stack: stackScene, funnel: funnelScene, constellation: constellationScene, globe: globeScene, minority: minorityScene, majority: majorityScene, credit: creditScene };
+
+/* =========================================================
+   Hero — an abstract market: rows of columns rising left to right, one series in violet
+   ========================================================= */
+export function marketsScene(container) {
+  const st = createStage(container, { env: true, fov: 28, cam: [8.4, 6.2, 11.6] });
+  if (!st) return null;
+  const { scene, camera } = st;
+  const P = 16, root = new THREE.Group(); scene.add(root);
+  const room = studioRoom(scene, { y: 0, span: 8, light: [-4, 12, 7] }); root.add(room.floor);
+  const NX = 9, NZ = 4, gap = 0.56, w = 0.36;
+  const plinth = role(new THREE.Mesh(sharpBox(NX * gap + 0.44, 0.07, NZ * gap + 0.44, 0.012), new THREE.MeshPhysicalMaterial({ color: '#2a2a33', roughness: 0.4, metalness: 0.5 })), 'dark');
+  plinth.position.y = 0.035; root.add(plinth);
+  const geo = sharpBox(w, 1, w, 0.014).translate(0, 0.5, 0);
+  const cols = [];
+  for (let z = 0; z < NZ; z++) for (let x = 0; x < NX; x++) {
+    const acc = z === 0;
+    const m = role(new THREE.Mesh(geo, glossy(acc ? C.violet : C.cyan, 0.02)), acc ? 'accent' : 'neutral');
+    m.position.set((x - (NX - 1) / 2) * gap, 0.07, ((NZ - 1) / 2 - z) * gap);
+    const hb = (0.32 + 2.5 * Math.pow(x / (NX - 1), 1.3)) * (0.62 + 0.38 * z / (NZ - 1));
+    cols.push({ m, x, z, hb }); root.add(m);
+  }
+  castAll(root);
+  let trend = null, tip = null; const front = cols.filter(c => c.z === 0), tp = front.map(() => new THREE.Vector3());
+  let pts = [];
+  if (LINE) { trend = fineLine(st, front.map(c => c.m.position), lineAccent(st.light), { width: 2.1 }); root.add(trend); tip = marker(0.085); root.add(tip);
+    pts = front.slice(0, -1).map(() => { const m = marker(0.045); root.add(m); return m; }); }
+  const tgt = V(0, 0.9, 0);
+  const place = (w2, h2) => { const W = w2 || st.w, H = h2 || st.h;
+    if (st.aspect > 1.1) { camera.setViewOffset(W, H, -W * 0.245, H * 0.03, W, H); root.scale.setScalar(Math.min(0.95, 0.55 + 0.2 * st.aspect)); }
+    else { camera.setViewOffset(W, H, 0, H * 0.325, W, H); root.scale.setScalar(Math.min(0.42, st.aspect * 0.8)); }
+    camera.updateProjectionMatrix(); };
+  st.onResize.push(place); place();
+  st.add((t) => {
+    const grow = RENDER_MODE ? 1 : smooth(t / 1.8);
+    cols.forEach(c => { const wv = 0.92 + 0.08 * Math.sin(TAU * t / P * 2 + c.x * 0.55 + c.z * 1.2); c.m.scale.y = Math.max(0.02, c.hb * wv * grow); });
+    if (trend) { front.forEach((c, i) => tp[i].set(c.m.position.x, c.m.position.y + c.m.scale.y + 0.17, c.m.position.z)); trend.geometry.setPositions(tp.flatMap(p => [p.x, p.y, p.z])); tip.position.copy(tp[tp.length - 1]); pts.forEach((m, i) => m.position.copy(tp[i])); }
+    const a = 0.62 + 0.1 * Math.sin(TAU * t / P) + st.pointer.sx * 0.06, R = 14.6;
+    camera.position.set(Math.sin(a) * R, 6.4 + st.pointer.sy * 0.25, Math.cos(a) * R);
+    camera.lookAt(tgt);
+  });
+  return st;
+}
+
+export const SCENES = { markets: marketsScene, icon: iconScene, journey: journeyScene, orbit: orbitScene, conductor: conductorScene, network: networkScene, stack: stackScene, funnel: funnelScene, constellation: constellationScene, globe: globeScene, minority: minorityScene, majority: majorityScene, credit: creditScene };

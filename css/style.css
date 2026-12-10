@@ -764,3 +764,20 @@ body { background: #ffffff; }
   .grid-4 > .card.sector { padding: 20px 14px; }
   .grid-4 > .card.sector h3 { font-size: 16px; }
 }
+/* ICON Capital Trust: picture on top, the four facts below it (never over it) */
+.fund-stage { display: flex; flex-direction: column; gap: 16px; min-height: 0; padding: 24px; }
+.fund-stage > img { position: relative; inset: auto; width: 100%; height: 340px; object-fit: contain; object-position: 50% 50%; }
+.fund-tiles { position: static; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 760px) {
+  .fund-stage { padding: 16px; min-height: 0; }
+  .fund-stage > img { height: 280px; }
+  .fund-tiles { gap: 8px; }
+}
+/* ---------- Dec 2026 v6: the two 3D finishes ---------- */
+.look-line .lbl-station, .look-line .lbl-node, .look-line .lbl-dest { border-radius: 4px; box-shadow: none; border: 1px solid rgba(43, 40, 64, .28); background: rgba(255, 255, 255, .96); }
+.look-line .lbl-station.on, .look-line .lbl-node.on, .look-line .lbl-dest.on, .look-line .lbl-dest.hot { border-color: rgba(91, 59, 240, .7); box-shadow: none; }
+.studio-dark.look-line .lbl-station, .studio-dark.look-line .lbl-node, .studio-dark.look-line .lbl-dest { background: rgba(7, 4, 13, .88); border-color: rgba(217, 212, 242, .32); color: #e9e6f7; }
+.studio-dark.look-line .lbl-dest.hot, .studio-dark.look-line .lbl-dest.on { border-color: rgba(169, 149, 255, .8); }
+.look-line .lbl-slab { border-left-width: 1px; }
+.look-line .stage-labels { opacity: 0; transition: opacity .7s ease; }
+.look-line.drawn .stage-labels { opacity: 1; }

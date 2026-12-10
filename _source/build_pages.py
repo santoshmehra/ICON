@@ -3,6 +3,7 @@
 import os
 
 OUT = os.path.join(os.path.dirname(__file__), 'site')
+LOOK = os.environ.get('ICON_LOOK', 'line')
 VER = '20261210'
 
 I = {
@@ -179,7 +180,7 @@ def page(fname, title, desc, body, feeds=False):
         return m.group(0) if any(k in cls.split() for k in ('dk',)) else f'<section class="lt {cls}"'
     body = _re.sub(r'<section class="([^"]*)"', lt, body)
     data = ''.join(f'<script src="data/{d}.js?v={VER}"></script>' for d in ('ipos', 'videos', 'insights')) + f'<script src="js/feeds.js?v={VER}"></script>' if feeds else ''
-    html = head(title, desc) + nav(fname) + body + FOOT + data + f'<script src="js/icon3d.js?v={VER}"></script>\n</body>\n</html>\n'
+    html = head(title, desc) + nav(fname) + body + FOOT + data + f'<script>window.__ICON_LOOK = "{LOOK}";</script>\n<script src="js/icon3d.js?v={VER}"></script>\n</body>\n</html>\n'
     with open(os.path.join(OUT, fname), 'w') as f:
         f.write(html)
     print('wrote', fname, len(html))
@@ -188,7 +189,7 @@ def page(fname, title, desc, body, feeds=False):
 # ------------------------------------------------------------------ HOME
 home = f'''
 <header class="hero hero-home">
-  {scene('icon')}
+  {scene('markets')}
   <div class="container">
     <div class="hero-content">
       <div class="hero-badge reveal"><span class="dot"></span> SEBI-Registered Fund Platform · South India</div>

@@ -5,6 +5,8 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { LOOK, prepareStage, applyLook, syncLook, fineLine, lineInk, lineAccent } from './look.js';
+export { LOOK, fineLine, lineInk, lineAccent };
 
 export { THREE };
 export const TAU = Math.PI * 2;
@@ -172,7 +174,7 @@ export function createStage(container, opts = {}) {
   const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 300);
   camera.position.set(...cam);
 
-  if (env) {
+  if (env || LOOK === 'glass') {
     const pm = new THREE.PMREMGenerator(renderer);
     scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
     pm.dispose();
@@ -188,7 +190,7 @@ export function createStage(container, opts = {}) {
   }
 
   const stage = {
-    THREE, scene, camera, renderer, composer, container, canvas,
+    THREE, scene, camera, renderer, composer, container, canvas, light: LIGHT, _fr: 0,
     w: 1, h: 1, aspect: 1, small: IS_SMALL,
     pointer: { x: 0, y: 0, sx: 0, sy: 0 },
     progress: 0, heroProgress: 0, visible: true, updates: [], labelSets: [],
@@ -212,10 +214,13 @@ export function createStage(container, opts = {}) {
       p.sx += (p.x - p.sx) * (RENDER_MODE ? 1 : 0.045);
       p.sy += (p.y - p.sy) * (RENDER_MODE ? 1 : 0.045);
       for (const u of this.updates) u(t, this);
+      if (this._fr < 3 || this._fr % 30 === 0) applyLook(this, this.light);
+      this._fr++; syncLook(this);
       if (composer) composer.render(); else renderer.render(scene, camera);
       for (const l of this.labelSets) l.update(camera, this.w, this.h);
     },
   };
+  prepareStage(stage, LIGHT);
   stages.push(stage);
   stage.resize();
 
