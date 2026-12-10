@@ -736,3 +736,31 @@ body { background: #ffffff; }
 @media (max-width: 760px) {
   .lt.journey .journey-sticky::after { background: linear-gradient(180deg, #f6f5fa 0%, rgba(246, 245, 250, 0) 12%, rgba(246, 245, 250, 0) 30%, rgba(246, 245, 250, .94) 58%, #f6f5fa 100%); }
 }
+
+/* ---------- Dec 2026 v5: tighter vertical rhythm ---------- */
+.section { padding: 84px 0; }
+.section-tight { padding: 52px 0; }
+.section-head { margin-bottom: 40px; }
+.section-head p { margin-top: 14px; }
+.feed-head { margin-bottom: 28px; }
+.media-band { padding: 76px 0; }
+.chan-row { margin-top: 24px; }
+/* two white sections in a row share one gap instead of two */
+.section:not(.bg-panel):not(.grid-bg) + .section-tight:not(.bg-panel),
+.section-tight:not(.bg-panel) + .section:not(.bg-panel):not(.grid-bg),
+.section-tight:not(.bg-panel) + .section-tight:not(.bg-panel) { padding-top: 0; }
+.footer { margin-top: 0; padding: 64px 0 30px; }
+.journey { height: 260vh; }
+@media (max-width: 760px) {
+  .section { padding: 60px 0; }
+  .section-tight { padding: 40px 0; }
+  .section-head { margin-bottom: 28px; }
+  .media-band { padding: 56px 0; }
+  .footer { padding: 52px 0 26px; }
+  .journey { height: 230vh; }
+}
+@media (max-width: 760px) {
+  .grid-4:has(> .sector) { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-4 > .card.sector { padding: 20px 14px; }
+  .grid-4 > .card.sector h3 { font-size: 16px; }
+}

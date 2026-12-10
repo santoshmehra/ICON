@@ -280,17 +280,6 @@ home = f'''
   </div>
 </section>
 
-<section class="section bg-panel" id="ipo-tracker">
-  <div class="container">
-    <div class="feed-head reveal">
-      <div class="section-head"><span class="eyebrow">IPO Tracker</span><h2>Open, upcoming and recently listed issues</h2><p>Mainboard and SME issues on NSE and BSE, refreshed every day from exchange notices and offer documents.</p></div>
-      <div class="feed-ctl"><button class="arrow-btn prev" data-slide="prev" data-target="ipo-track" aria-label="Previous">{A}</button><button class="arrow-btn" data-slide="next" data-target="ipo-track" aria-label="Next">{A}</button></div>
-    </div>
-    <div class="hscroll" id="ipo-track" data-feed="ipos"></div>
-    <p class="feed-note">Updated <span data-ipos-updated></span>. Facts from exchange notices and offer documents, shown for information only; not a recommendation to subscribe.</p>
-  </div>
-</section>
-
 <section class="section">
   <div class="container">
     <div class="fund reveal">
@@ -329,17 +318,6 @@ home = f'''
   </div>
 </section>
 
-<section class="media-band">
-  <div class="container">
-    <div class="feed-head reveal">
-      <div class="section-head"><span class="eyebrow">Media Center</span><h2>Capital Markets by ICON</h2><p>Short reads of IPOs, DRHPs and listed companies, worked from the filings. New videos every week.</p></div>
-      <div class="feed-ctl"><button class="arrow-btn prev" data-slide="prev" data-target="vid-track" aria-label="Previous">{A}</button><button class="arrow-btn" data-slide="next" data-target="vid-track" aria-label="Next">{A}</button><a class="link-more" href="media.html">All videos {A}</a></div>
-    </div>
-    <div class="hscroll" id="vid-track" data-feed="videos" data-limit="12"></div>
-    <div class="chan-row reveal">{''.join(f'<a class="chan" href="{h}" target="_blank" rel="noopener">{I[k]}{t.split(" on ")[1]}</a>' for h, k, t in SOC)}</div>
-  </div>
-</section>
-
 <section class="section">
   <div class="container">
     <div class="section-head center reveal">
@@ -353,9 +331,7 @@ home = f'''
   </div>
 </section>
 
-<div class="divider"></div>
-
-<section class="section">
+<section class="section bg-panel">
   <div class="container">
     <div class="section-head center reveal">
       <span class="eyebrow center">Why Amatya</span>
@@ -370,13 +346,35 @@ home = f'''
   </div>
 </section>
 
-<section class="section bg-panel">
+<section class="section">
   <div class="container">
     <div class="feed-head reveal">
       <div class="section-head"><span class="eyebrow">Insights</span><h2>Our latest reads on IPOs and listed companies</h2><p>Every deck we publish on LinkedIn, collected here as it goes out.</p></div>
       <div class="feed-ctl"><button class="arrow-btn prev" data-slide="prev" data-target="ins-track" aria-label="Previous">{A}</button><button class="arrow-btn" data-slide="next" data-target="ins-track" aria-label="Next">{A}</button><a class="link-more" href="insights.html">All insights {A}</a></div>
     </div>
     <div class="hscroll" id="ins-track" data-feed="insights" data-limit="12"></div>
+  </div>
+</section>
+
+<section class="media-band">
+  <div class="container">
+    <div class="feed-head reveal">
+      <div class="section-head"><span class="eyebrow">Media Center</span><h2>Capital Markets by ICON</h2><p>Short reads of IPOs, DRHPs and listed companies, worked from the filings. New videos every week.</p></div>
+      <div class="feed-ctl"><button class="arrow-btn prev" data-slide="prev" data-target="vid-track" aria-label="Previous">{A}</button><button class="arrow-btn" data-slide="next" data-target="vid-track" aria-label="Next">{A}</button><a class="link-more" href="media.html">All videos {A}</a></div>
+    </div>
+    <div class="hscroll" id="vid-track" data-feed="videos" data-limit="12"></div>
+    <div class="chan-row reveal">{''.join(f'<a class="chan" href="{h}" target="_blank" rel="noopener">{I[k]}{t.split(" on ")[1]}</a>' for h, k, t in SOC)}</div>
+  </div>
+</section>
+
+<section class="section" id="ipo-tracker">
+  <div class="container">
+    <div class="feed-head reveal">
+      <div class="section-head"><span class="eyebrow">IPO Tracker</span><h2>Open, upcoming and recently listed issues</h2><p>Mainboard and SME issues on NSE and BSE, refreshed every day from exchange notices and offer documents.</p></div>
+      <div class="feed-ctl"><button class="arrow-btn prev" data-slide="prev" data-target="ipo-track" aria-label="Previous">{A}</button><button class="arrow-btn" data-slide="next" data-target="ipo-track" aria-label="Next">{A}</button></div>
+    </div>
+    <div class="hscroll" id="ipo-track" data-feed="ipos"></div>
+    <p class="feed-note">Updated <span data-ipos-updated></span>. Facts from exchange notices and offer documents, shown for information only; not a recommendation to subscribe.</p>
   </div>
 </section>
 ''' + cta('Ready to write your <span class="grad-text">listing story</span>?', 'Whether you are raising a pre-IPO round, planning a listing, or exploring credit — start with a conversation.', 'Talk to Our Team')
