@@ -693,3 +693,6 @@ body { background: #ffffff; }
 .mobile-menu { justify-content: flex-start; overflow-y: auto; padding-top: 128px; }
 .mobile-menu a { font-size: 28px; }
 .mobile-menu .mm-sub { font-size: 19px; padding: 7px 0 7px 18px; }
+
+.vthumb.noimg { background: radial-gradient(circle at 30% 18%, rgba(109, 72, 255, .55), transparent 62%), radial-gradient(circle at 80% 90%, rgba(56, 189, 248, .28), transparent 55%), linear-gradient(160deg, #1b1233, #07040d); }
+.vthumb.noimg::after { content: "Capital Markets by ICON"; position: absolute; left: 16px; right: 16px; bottom: 18px; color: rgba(255, 255, 255, .72); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }

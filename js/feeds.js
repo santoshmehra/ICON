@@ -36,14 +36,20 @@
   }
 
   /* ---------- Videos ---------- */
+  function thumbErr() {
+    var img = this;
+    if (!img.getAttribute('data-f')) { img.setAttribute('data-f', '1'); img.src = 'https://i.ytimg.com/vi/' + img.getAttribute('data-vid') + '/hqdefault.jpg'; return; }
+    img.removeEventListener('error', thumbErr); if (img.parentNode) img.parentNode.classList.add('noimg'); img.remove();
+  }
   function thumb(v) { return 'https://i.ytimg.com/vi/' + v.id + (v.kind === 'short' ? '/oardefault.jpg' : '/maxresdefault.jpg'); }
   function renderVideos(el) {
     var n = +(el.getAttribute('data-limit') || 0), list = (D.videos || []).slice(0, n || undefined);
     el.innerHTML = list.map(function (v) {
       return '<button class="vcard' + (v.kind === 'short' ? ' is-short' : '') + '" data-yt="' + esc(v.id) + '" data-cat="' + esc(v.cat) + '" aria-label="Play: ' + esc(v.title) + '">' +
-        '<span class="vthumb"><img loading="lazy" alt="" src="' + thumb(v) + '" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg\'"><span class="vplay">' + PLAY + '</span><span class="vkind">' + (v.kind === 'short' ? 'Short' : 'Video') + '</span></span>' +
+        '<span class="vthumb"><img loading="lazy" alt="" src="' + thumb(v) + '" data-vid="' + esc(v.id) + '"><span class="vplay">' + PLAY + '</span><span class="vkind">' + (v.kind === 'short' ? 'Short' : 'Video') + '</span></span>' +
         '<span class="vmeta"><span class="vdate">' + esc(fmt(v.date, true)) + '</span><span class="vtitle">' + esc(v.title) + '</span></span></button>';
     }).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('img[data-vid]'), function (img) { img.addEventListener('error', thumbErr); });
   }
   function modal(id) {
     var m = document.createElement('div');
