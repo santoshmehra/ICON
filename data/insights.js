@@ -1,7 +1,16 @@
 /* Insights: document posts from the ICON by Amatya LinkedIn page. Updated daily. Newest first. */
 window.ICON_DATA = window.ICON_DATA || {};
-ICON_DATA.insightsUpdated = "2026-12-10";
+ICON_DATA.insightsUpdated = "2026-12-11";
 ICON_DATA.insights = [
+ {
+  "id": "7537007477574459393",
+  "date": "2026-12-11",
+  "title": "Table Space IPO: the loss, and the late founder's 22%",
+  "cat": "IPO",
+  "excerpt": "Table Space lost ₹1,957 cr in two years by becoming more valuable. SEBI cleared the managed-office company's IPO on 7 December.",
+  "cover": "assets/insights/7537007477574459393.jpg",
+  "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537007477574459393/"
+ },
  {
   "id": "7536241767973707776",
   "date": "2026-12-09",

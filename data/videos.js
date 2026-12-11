@@ -1,8 +1,15 @@
 /* Media Center: public videos on the Capital Markets by ICON YouTube channel. Updated daily. Newest first. */
 window.ICON_DATA = window.ICON_DATA || {};
 ICON_DATA.channel = {"youtube": "https://www.youtube.com/@capitalmarketsbyicon", "instagram": "https://www.instagram.com/capitalmarketsbyicon/", "linkedin": "https://www.linkedin.com/company/iconbyamatya/"};
-ICON_DATA.videosUpdated = "2026-12-10";
+ICON_DATA.videosUpdated = "2026-12-11";
 ICON_DATA.videos = [
+ {
+  "id": "kPEBdG8YD9A",
+  "date": "2026-12-11",
+  "title": "Table Space IPO: who owns the late founder's 22%?",
+  "kind": "video",
+  "cat": "IPO"
+ },
  {
   "id": "8DAgI4K8s_s",
   "date": "2026-12-10",
