@@ -1,6 +1,6 @@
 /* IPO tracker: open, upcoming and recently listed mainboard and SME issues. Facts from exchange notices and offer documents; not a recommendation. Updated daily. */
 window.ICON_DATA = window.ICON_DATA || {};
-ICON_DATA.iposUpdated = "2026-12-11";
+ICON_DATA.iposUpdated = "2026-12-12";
 ICON_DATA.ipos = [
  {
   "name": "Cloud Interiors",
@@ -165,6 +165,42 @@ ICON_DATA.ipos = [
   "size": "₹72.75 cr"
  },
  {
+  "name": "Paptech Corp",
+  "seg": "SME",
+  "exch": "BSE SME",
+  "open": "2026-12-15",
+  "close": "2026-12-17",
+  "band": "₹95–100",
+  "size": "₹39.96 cr"
+ },
+ {
+  "name": "Sillverton Industries",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-16",
+  "close": "2026-12-18",
+  "band": "₹68–72",
+  "size": "₹425.00 cr"
+ },
+ {
+  "name": "Svatantra Microfin",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-16",
+  "close": "2026-12-18",
+  "band": "₹104–110",
+  "size": "₹2,116.21 cr"
+ },
+ {
+  "name": "APPL Containers",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-17",
+  "close": "2026-12-21",
+  "band": "₹774–819",
+  "size": "₹306.72 cr"
+ },
+ {
   "name": "Integris Medtech",
   "seg": "Mainboard",
   "exch": "NSE · BSE",
@@ -263,15 +299,5 @@ ICON_DATA.ipos = [
   "band": "₹172 (issue price)",
   "size": "₹125.16 cr",
   "listed": "2026-12-08"
- },
- {
-  "name": "Airpro Technology India",
-  "seg": "SME",
-  "exch": "NSE Emerge",
-  "open": "2026-11-27",
-  "close": "2026-12-01",
-  "band": "₹99 (issue price)",
-  "size": "₹35.64 cr",
-  "listed": "2026-12-04"
  }
 ];

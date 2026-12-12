@@ -1,8 +1,15 @@
 /* Media Center: public videos on the Capital Markets by ICON YouTube channel. Updated daily. Newest first. */
 window.ICON_DATA = window.ICON_DATA || {};
 ICON_DATA.channel = {"youtube": "https://www.youtube.com/@capitalmarketsbyicon", "instagram": "https://www.instagram.com/capitalmarketsbyicon/", "linkedin": "https://www.linkedin.com/company/iconbyamatya/"};
-ICON_DATA.videosUpdated = "2026-12-11";
+ICON_DATA.videosUpdated = "2026-12-12";
 ICON_DATA.videos = [
+ {
+  "id": "f2prcifRR58",
+  "date": "2026-12-12",
+  "title": "Evening Markets Brief | Fri, 11 Dec 2026: OYO IPO, FII vs DII flows, Tata Sons, SpiceJet, oil",
+  "kind": "video",
+  "cat": "Markets"
+ },
  {
   "id": "kPEBdG8YD9A",
   "date": "2026-12-11",
