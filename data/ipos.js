@@ -1,6 +1,6 @@
 /* IPO tracker: open, upcoming and recently listed mainboard and SME issues. Facts from exchange notices and offer documents; not a recommendation. Updated daily. */
 window.ICON_DATA = window.ICON_DATA || {};
-ICON_DATA.iposUpdated = "2026-12-12";
+ICON_DATA.iposUpdated = "2026-12-13";
 ICON_DATA.ipos = [
  {
   "name": "Cloud Interiors",
@@ -165,6 +165,15 @@ ICON_DATA.ipos = [
   "size": "₹72.75 cr"
  },
  {
+  "name": "Meta Tech Ventures",
+  "seg": "SME",
+  "exch": "BSE SME",
+  "open": "2026-12-15",
+  "close": "2026-12-17",
+  "band": "₹77 (fixed)",
+  "size": "₹16.18 cr"
+ },
+ {
   "name": "Paptech Corp",
   "seg": "SME",
   "exch": "BSE SME",
@@ -199,6 +208,15 @@ ICON_DATA.ipos = [
   "close": "2026-12-21",
   "band": "₹774–819",
   "size": "₹306.72 cr"
+ },
+ {
+  "name": "Anjali Labtech",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-18",
+  "close": "2026-12-22",
+  "band": "To be announced",
+  "size": "₹1,225.00 cr"
  },
  {
   "name": "Integris Medtech",
