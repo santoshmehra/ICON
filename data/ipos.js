@@ -1,43 +1,7 @@
 /* IPO tracker: open, upcoming and recently listed mainboard and SME issues. Facts from exchange notices and offer documents; not a recommendation. Updated daily. */
 window.ICON_DATA = window.ICON_DATA || {};
-ICON_DATA.iposUpdated = "2026-12-13";
+ICON_DATA.iposUpdated = "2026-12-14";
 ICON_DATA.ipos = [
- {
-  "name": "Cloud Interiors",
-  "seg": "SME",
-  "exch": "BSE SME",
-  "open": "2026-12-07",
-  "close": "2026-12-09",
-  "band": "₹64–66",
-  "size": "₹43.03 cr"
- },
- {
-  "name": "Gujarat Victory Forgings",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-07",
-  "close": "2026-12-09",
-  "band": "₹142–152",
-  "size": "₹281.20 cr"
- },
- {
-  "name": "Shreyas Fabtech",
-  "seg": "SME",
-  "exch": "NSE Emerge",
-  "open": "2026-12-07",
-  "close": "2026-12-09",
-  "band": "₹66–70",
-  "size": "₹40.41 cr"
- },
- {
-  "name": "Yogiraj Powertech",
-  "seg": "SME",
-  "exch": "NSE Emerge",
-  "open": "2026-12-07",
-  "close": "2026-12-09",
-  "band": "₹81 (fixed)",
-  "size": "₹52.73 cr"
- },
  {
   "name": "Mehta Hitech Industries",
   "seg": "Mainboard",
@@ -210,6 +174,42 @@ ICON_DATA.ipos = [
   "size": "₹306.72 cr"
  },
  {
+  "name": "Carlsberg India",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-17",
+  "close": "2026-12-21",
+  "band": "₹404–425",
+  "size": "₹3,672.80 cr"
+ },
+ {
+  "name": "Harit Industries",
+  "seg": "SME",
+  "exch": "NSE Emerge",
+  "open": "2026-12-17",
+  "close": "2026-12-21",
+  "band": "₹114–120",
+  "size": "₹70.00 cr"
+ },
+ {
+  "name": "Hotel Polo Towers",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-17",
+  "close": "2026-12-21",
+  "band": "₹255–268",
+  "size": "₹418.00 cr"
+ },
+ {
+  "name": "Ujin Pharma",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-17",
+  "close": "2026-12-21",
+  "band": "₹145–153",
+  "size": "₹293.02 cr"
+ },
+ {
   "name": "Anjali Labtech",
   "seg": "Mainboard",
   "exch": "NSE · BSE",
@@ -217,6 +217,55 @@ ICON_DATA.ipos = [
   "close": "2026-12-22",
   "band": "To be announced",
   "size": "₹1,225.00 cr"
+ },
+ {
+  "name": "Apar Advertisers",
+  "seg": "SME",
+  "exch": "BSE SME",
+  "open": "2026-12-18",
+  "close": "2026-12-22",
+  "band": "₹71–75",
+  "size": "₹18.74 cr"
+ },
+ {
+  "name": "Cloud Interiors",
+  "seg": "SME",
+  "exch": "BSE SME",
+  "open": "2026-12-07",
+  "close": "2026-12-09",
+  "band": "₹66 (issue price)",
+  "size": "₹43.03 cr",
+  "listed": "2026-12-14"
+ },
+ {
+  "name": "Gujarat Victory Forgings",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-07",
+  "close": "2026-12-09",
+  "band": "₹152 (issue price)",
+  "size": "₹281.20 cr",
+  "listed": "2026-12-14"
+ },
+ {
+  "name": "Shreyas Fabtech",
+  "seg": "SME",
+  "exch": "NSE Emerge",
+  "open": "2026-12-07",
+  "close": "2026-12-09",
+  "band": "₹70 (issue price)",
+  "size": "₹40.41 cr",
+  "listed": "2026-12-14"
+ },
+ {
+  "name": "Yogiraj Powertech",
+  "seg": "SME",
+  "exch": "NSE Emerge",
+  "open": "2026-12-07",
+  "close": "2026-12-09",
+  "band": "₹81 (issue price)",
+  "size": "₹52.73 cr",
+  "listed": "2026-12-14"
  },
  {
   "name": "Integris Medtech",
