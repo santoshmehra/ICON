@@ -1,8 +1,22 @@
 /* Media Center: public videos on the Capital Markets by ICON YouTube channel. Updated daily. Newest first. */
 window.ICON_DATA = window.ICON_DATA || {};
 ICON_DATA.channel = {"youtube": "https://www.youtube.com/@capitalmarketsbyicon", "instagram": "https://www.instagram.com/capitalmarketsbyicon/", "linkedin": "https://www.linkedin.com/company/iconbyamatya/"};
-ICON_DATA.videosUpdated = "2026-12-14";
+ICON_DATA.videosUpdated = "2026-12-15";
 ICON_DATA.videos = [
+ {
+  "id": "2RkRvJ-mlEY",
+  "date": "2026-12-15",
+  "title": "Every REIT and InvIT since 2017: price vs payouts, against Nifty and SBI FD | NDR InvIT IPO",
+  "kind": "video",
+  "cat": "IPO"
+ },
+ {
+  "id": "CiGYj_Ygt4s",
+  "date": "2026-12-14",
+  "title": "SpiceJet's ₹200 crore: EaseMyTrip's Nishant Pitti behind Ajay Singh's promoter money",
+  "kind": "short",
+  "cat": "Markets"
+ },
  {
   "id": "f2prcifRR58",
   "date": "2026-12-12",

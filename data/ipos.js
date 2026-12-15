@@ -1,34 +1,7 @@
 /* IPO tracker: open, upcoming and recently listed mainboard and SME issues. Facts from exchange notices and offer documents; not a recommendation. Updated daily. */
 window.ICON_DATA = window.ICON_DATA || {};
-ICON_DATA.iposUpdated = "2026-12-14";
+ICON_DATA.iposUpdated = "2026-12-15";
 ICON_DATA.ipos = [
- {
-  "name": "Mehta Hitech Industries",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-08",
-  "close": "2026-12-10",
-  "band": "₹225–240",
-  "size": "₹153.50 cr"
- },
- {
-  "name": "Milestone Gears",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-08",
-  "close": "2026-12-10",
-  "band": "₹211–222",
-  "size": "₹975.00 cr"
- },
- {
-  "name": "Mother Agri Food",
-  "seg": "SME",
-  "exch": "BSE SME",
-  "open": "2026-12-08",
-  "close": "2026-12-10",
-  "band": "₹40–42",
-  "size": "₹26.57 cr"
- },
  {
   "name": "Aditya Creative Ornaments",
   "seg": "SME",
@@ -215,8 +188,8 @@ ICON_DATA.ipos = [
   "exch": "NSE · BSE",
   "open": "2026-12-18",
   "close": "2026-12-22",
-  "band": "To be announced",
-  "size": "₹1,225.00 cr"
+  "band": "₹512–539",
+  "size": "₹1,100.00 cr"
  },
  {
   "name": "Apar Advertisers",
@@ -226,6 +199,36 @@ ICON_DATA.ipos = [
   "close": "2026-12-22",
   "band": "₹71–75",
   "size": "₹18.74 cr"
+ },
+ {
+  "name": "Mehta Hitech Industries",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-08",
+  "close": "2026-12-10",
+  "band": "₹240 (issue price)",
+  "size": "₹153.50 cr",
+  "listed": "2026-12-15"
+ },
+ {
+  "name": "Milestone Gears",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-08",
+  "close": "2026-12-10",
+  "band": "₹222 (issue price)",
+  "size": "₹975.00 cr",
+  "listed": "2026-12-15"
+ },
+ {
+  "name": "Mother Agri Food",
+  "seg": "SME",
+  "exch": "BSE SME",
+  "open": "2026-12-08",
+  "close": "2026-12-10",
+  "band": "₹42 (issue price)",
+  "size": "₹26.57 cr",
+  "listed": "2026-12-15"
  },
  {
   "name": "Cloud Interiors",
