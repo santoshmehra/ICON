@@ -1,7 +1,16 @@
 /* Insights: document posts from the ICON by Amatya LinkedIn page. Updated daily. Newest first. */
 window.ICON_DATA = window.ICON_DATA || {};
-ICON_DATA.insightsUpdated = "2026-12-11";
+ICON_DATA.insightsUpdated = "2026-12-16";
 ICON_DATA.insights = [
+ {
+  "id": "7538486192556621825",
+  "date": "2026-12-15",
+  "title": "NDR InvIT public offer: FD or InvIT?",
+  "cat": "IPO",
+  "excerpt": "NDR InvIT has been listed on the NSE since February 2024. You just weren't allowed to buy it.",
+  "cover": "assets/insights/7538486192556621825.jpg",
+  "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538486192556621825/"
+ },
  {
   "id": "7537007477574459393",
   "date": "2026-12-11",

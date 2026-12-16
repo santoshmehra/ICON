@@ -1,43 +1,7 @@
 /* IPO tracker: open, upcoming and recently listed mainboard and SME issues. Facts from exchange notices and offer documents; not a recommendation. Updated daily. */
 window.ICON_DATA = window.ICON_DATA || {};
-ICON_DATA.iposUpdated = "2026-12-15";
+ICON_DATA.iposUpdated = "2026-12-16";
 ICON_DATA.ipos = [
- {
-  "name": "Aditya Creative Ornaments",
-  "seg": "SME",
-  "exch": "NSE Emerge",
-  "open": "2026-12-09",
-  "close": "2026-12-11",
-  "band": "₹101–106",
-  "size": "₹55.08 cr"
- },
- {
-  "name": "InCred Holdings",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-09",
-  "close": "2026-12-11",
-  "band": "₹123–130",
-  "size": "₹1,494.05 cr"
- },
- {
-  "name": "SOBO Films Holdings",
-  "seg": "SME",
-  "exch": "BSE SME",
-  "open": "2026-12-09",
-  "close": "2026-12-11",
-  "band": "₹81 (fixed)",
-  "size": "₹27.80 cr"
- },
- {
-  "name": "Veritas Finance",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-09",
-  "close": "2026-12-11",
-  "band": "₹333–351",
-  "size": "₹1,183.57 cr"
- },
  {
   "name": "Lalbaba Engineering",
   "seg": "Mainboard",
@@ -201,6 +165,46 @@ ICON_DATA.ipos = [
   "size": "₹18.74 cr"
  },
  {
+  "name": "Aditya Creative Ornaments",
+  "seg": "SME",
+  "exch": "NSE Emerge",
+  "open": "2026-12-09",
+  "close": "2026-12-11",
+  "band": "₹106 (issue price)",
+  "size": "₹55.08 cr",
+  "listed": "2026-12-16"
+ },
+ {
+  "name": "InCred Holdings",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-09",
+  "close": "2026-12-11",
+  "band": "₹130 (issue price)",
+  "size": "₹1,494.05 cr",
+  "listed": "2026-12-16"
+ },
+ {
+  "name": "SOBO Films Holdings",
+  "seg": "SME",
+  "exch": "BSE SME",
+  "open": "2026-12-09",
+  "close": "2026-12-11",
+  "band": "₹81 (issue price)",
+  "size": "₹27.80 cr",
+  "listed": "2026-12-16"
+ },
+ {
+  "name": "Veritas Finance",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-09",
+  "close": "2026-12-11",
+  "band": "₹351 (issue price)",
+  "size": "₹1,183.57 cr",
+  "listed": "2026-12-16"
+ },
+ {
   "name": "Mehta Hitech Industries",
   "seg": "Mainboard",
   "exch": "NSE · BSE",
@@ -349,25 +353,5 @@ ICON_DATA.ipos = [
   "band": "₹111 (issue price)",
   "size": "₹632 cr",
   "listed": "2026-12-09"
- },
- {
-  "name": "A J Packaging",
-  "seg": "SME",
-  "exch": "NSE Emerge",
-  "open": "2026-12-01",
-  "close": "2026-12-03",
-  "band": "₹180 (issue price)",
-  "size": "₹54.00 cr",
-  "listed": "2026-12-08"
- },
- {
-  "name": "Matangi Rubber",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-01",
-  "close": "2026-12-03",
-  "band": "₹172 (issue price)",
-  "size": "₹125.16 cr",
-  "listed": "2026-12-08"
  }
 ];
