@@ -1,8 +1,22 @@
 /* Media Center: public videos on the Capital Markets by ICON YouTube channel. Updated daily. Newest first. */
 window.ICON_DATA = window.ICON_DATA || {};
 ICON_DATA.channel = {"youtube": "https://www.youtube.com/@capitalmarketsbyicon", "instagram": "https://www.instagram.com/capitalmarketsbyicon/", "linkedin": "https://www.linkedin.com/company/iconbyamatya/"};
-ICON_DATA.videosUpdated = "2026-12-16";
+ICON_DATA.videosUpdated = "2026-12-17";
 ICON_DATA.videos = [
+ {
+  "id": "UK0VNGi0Ytw",
+  "date": "2026-12-16",
+  "title": "Multibagger stocks 2027: small caps already up 30%. Still ahead?",
+  "kind": "short",
+  "cat": "Markets"
+ },
+ {
+  "id": "u-mACHnIjDE",
+  "date": "2026-12-16",
+  "title": "Multibagger stocks 2027: 6 sectors, but small caps are already up 30%",
+  "kind": "video",
+  "cat": "Markets"
+ },
  {
   "id": "2RkRvJ-mlEY",
   "date": "2026-12-15",
@@ -20,14 +34,14 @@ ICON_DATA.videos = [
  {
   "id": "f2prcifRR58",
   "date": "2026-12-12",
-  "title": "Evening Markets Brief | Fri, 11 Dec 2026: OYO IPO, FII vs DII flows, Tata Sons, SpiceJet, oil",
+  "title": "OYO's ₹13 IPO, FII vs DII flows, Tata Sons, SpiceJet and oil: India's markets brief",
   "kind": "video",
   "cat": "Markets"
  },
  {
   "id": "BiHZswSiWbA",
   "date": "2026-12-12",
-  "title": "Flipkart hasn't listed. Its family has. IPOs, ESOPs and the ED notices",
+  "title": "Flipkart IPO: reportedly 2028. Ather, Groww and Shadowfax already listed",
   "kind": "short",
   "cat": "Markets"
  },

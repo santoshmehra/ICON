@@ -1,25 +1,7 @@
 /* IPO tracker: open, upcoming and recently listed mainboard and SME issues. Facts from exchange notices and offer documents; not a recommendation. Updated daily. */
 window.ICON_DATA = window.ICON_DATA || {};
-ICON_DATA.iposUpdated = "2026-12-16";
+ICON_DATA.iposUpdated = "2026-12-17";
 ICON_DATA.ipos = [
- {
-  "name": "Lalbaba Engineering",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-10",
-  "close": "2026-12-14",
-  "band": "₹400–422",
-  "size": "₹967.00 cr"
- },
- {
-  "name": "Social Worth Technologies",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-10",
-  "close": "2026-12-14",
-  "band": "₹170–179",
-  "size": "₹1,418.39 cr"
- },
  {
   "name": "Atomberg Technologies",
   "seg": "Mainboard",
@@ -163,6 +145,26 @@ ICON_DATA.ipos = [
   "close": "2026-12-22",
   "band": "₹71–75",
   "size": "₹18.74 cr"
+ },
+ {
+  "name": "Lalbaba Engineering",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-10",
+  "close": "2026-12-14",
+  "band": "₹422 (issue price)",
+  "size": "₹967.00 cr",
+  "listed": "2026-12-17"
+ },
+ {
+  "name": "Social Worth Technologies",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-10",
+  "close": "2026-12-14",
+  "band": "₹179 (issue price)",
+  "size": "₹1,418.39 cr",
+  "listed": "2026-12-17"
  },
  {
   "name": "Aditya Creative Ornaments",
@@ -333,25 +335,5 @@ ICON_DATA.ipos = [
   "band": "₹90 (issue price)",
   "size": "₹25.78 cr",
   "listed": "2026-12-10"
- },
- {
-  "name": "Monomark Engineering (India)",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-02",
-  "close": "2026-12-04",
-  "band": "₹65 (issue price)",
-  "size": "₹175.50 cr",
-  "listed": "2026-12-09"
- },
- {
-  "name": "Swara Baby Products",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-02",
-  "close": "2026-12-04",
-  "band": "₹111 (issue price)",
-  "size": "₹632 cr",
-  "listed": "2026-12-09"
  }
 ];

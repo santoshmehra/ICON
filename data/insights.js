@@ -1,7 +1,16 @@
 /* Insights: document posts from the ICON by Amatya LinkedIn page. Updated daily. Newest first. */
 window.ICON_DATA = window.ICON_DATA || {};
-ICON_DATA.insightsUpdated = "2026-12-16";
+ICON_DATA.insightsUpdated = "2026-12-17";
 ICON_DATA.insights = [
+ {
+  "id": "7539068499361673216",
+  "date": "2026-12-17",
+  "title": "The 2027 multibagger hunt: still ahead, or already in the price?",
+  "cat": "Markets",
+  "excerpt": "The 2027 multibagger hunt now has a map. Everyone has a copy.",
+  "cover": "assets/insights/7539068499361673216.jpg",
+  "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539068499361673216/"
+ },
  {
   "id": "7538486192556621825",
   "date": "2026-12-15",
