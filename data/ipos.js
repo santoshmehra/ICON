@@ -1,34 +1,7 @@
 /* IPO tracker: open, upcoming and recently listed mainboard and SME issues. Facts from exchange notices and offer documents; not a recommendation. Updated daily. */
 window.ICON_DATA = window.ICON_DATA || {};
-ICON_DATA.iposUpdated = "2026-12-17";
+ICON_DATA.iposUpdated = "2026-12-18";
 ICON_DATA.ipos = [
- {
-  "name": "Atomberg Technologies",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-11",
-  "close": "2026-12-15",
-  "band": "₹120–127",
-  "size": "₹1,329.57 cr"
- },
- {
-  "name": "Govindah Nutrition",
-  "seg": "SME",
-  "exch": "BSE SME",
-  "open": "2026-12-11",
-  "close": "2026-12-15",
-  "band": "₹169–178",
-  "size": "₹72.08 cr"
- },
- {
-  "name": "Oravel Stays (PRISM · OYO)",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-11",
-  "close": "2026-12-15",
-  "band": "₹12–13",
-  "size": "₹3,350.00 cr"
- },
  {
   "name": "Alps Digital Devices",
   "seg": "SME",
@@ -145,6 +118,63 @@ ICON_DATA.ipos = [
   "close": "2026-12-22",
   "band": "₹71–75",
   "size": "₹18.74 cr"
+ },
+ {
+  "name": "Eco Fuel Systems (India)",
+  "seg": "SME",
+  "exch": "NSE Emerge",
+  "open": "2026-12-21",
+  "close": "2026-12-23",
+  "band": "₹102–108",
+  "size": "₹64.83 cr"
+ },
+ {
+  "name": "Neptune Holidays",
+  "seg": "SME",
+  "exch": "BSE SME",
+  "open": "2026-12-21",
+  "close": "2026-12-23",
+  "band": "₹68–72",
+  "size": "₹33.18 cr"
+ },
+ {
+  "name": "Supreet Chemicals",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-22",
+  "close": "2026-12-24",
+  "band": "₹134–142",
+  "size": "₹400.00 cr"
+ },
+ {
+  "name": "Atomberg Technologies",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-11",
+  "close": "2026-12-15",
+  "band": "₹127 (issue price)",
+  "size": "₹1,329.57 cr",
+  "listed": "2026-12-18"
+ },
+ {
+  "name": "Govindah Nutrition",
+  "seg": "SME",
+  "exch": "BSE SME",
+  "open": "2026-12-11",
+  "close": "2026-12-15",
+  "band": "₹178 (issue price)",
+  "size": "₹72.08 cr",
+  "listed": "2026-12-18"
+ },
+ {
+  "name": "Oravel Stays (PRISM · OYO)",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-11",
+  "close": "2026-12-15",
+  "band": "₹13 (issue price)",
+  "size": "₹3,350.00 cr",
+  "listed": "2026-12-18"
  },
  {
   "name": "Lalbaba Engineering",
@@ -315,25 +345,5 @@ ICON_DATA.ipos = [
   "band": "₹175 (issue price)",
   "size": "₹662.65 cr",
   "listed": "2026-12-11"
- },
- {
-  "name": "Encube Ethicals",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-03",
-  "close": "2026-12-07",
-  "band": "₹657 (issue price)",
-  "size": "₹2,830.79 cr",
-  "listed": "2026-12-10"
- },
- {
-  "name": "Vishwas Refoils & Consumer",
-  "seg": "SME",
-  "exch": "BSE SME",
-  "open": "2026-12-03",
-  "close": "2026-12-07",
-  "band": "₹90 (issue price)",
-  "size": "₹25.78 cr",
-  "listed": "2026-12-10"
  }
 ];

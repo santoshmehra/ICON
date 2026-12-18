@@ -1,7 +1,16 @@
 /* Insights: document posts from the ICON by Amatya LinkedIn page. Updated daily. Newest first. */
 window.ICON_DATA = window.ICON_DATA || {};
-ICON_DATA.insightsUpdated = "2026-12-17";
+ICON_DATA.insightsUpdated = "2026-12-18";
 ICON_DATA.insights = [
+ {
+  "id": "7539524847589027840",
+  "date": "2026-12-18",
+  "title": "Prasaditya ARC IPO: is the retail record proven?",
+  "cat": "IPO",
+  "excerpt": "Banks sell their bad loans to ARCs at a discount. Now the ARCs want to sell us their shares.",
+  "cover": "assets/insights/7539524847589027840.jpg",
+  "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539524847589027840/"
+ },
  {
   "id": "7539068499361673216",
   "date": "2026-12-17",
