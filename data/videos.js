@@ -1,8 +1,22 @@
 /* Media Center: public videos on the Capital Markets by ICON YouTube channel. Updated daily. Newest first. */
 window.ICON_DATA = window.ICON_DATA || {};
 ICON_DATA.channel = {"youtube": "https://www.youtube.com/@capitalmarketsbyicon", "instagram": "https://www.instagram.com/capitalmarketsbyicon/", "linkedin": "https://www.linkedin.com/company/iconbyamatya/"};
-ICON_DATA.videosUpdated = "2026-12-18";
+ICON_DATA.videosUpdated = "2026-12-19";
 ICON_DATA.videos = [
+ {
+  "id": "EmwWdb62CwA",
+  "date": "2026-12-19",
+  "title": "Inox India Share Price: ₹2,700 Cr Added in a Day, More Than Its Order Book #Shorts",
+  "kind": "short",
+  "cat": "Markets"
+ },
+ {
+  "id": "jXGmnWMjxv0",
+  "date": "2026-12-19",
+  "title": "Inox India vs Linde India Share Price: ₹2,700 Cr Added in a Day, Profit Up 7.8%",
+  "kind": "video",
+  "cat": "Markets"
+ },
  {
   "id": "-UmTQrx1IYE",
   "date": "2026-12-18",
@@ -16,6 +30,20 @@ ICON_DATA.videos = [
   "title": "ARC IPOs explained: who pays ₹30 cr for a ₹100 cr bad loan? | ARCIL, Prasaditya ARC",
   "kind": "video",
   "cat": "IPO"
+ },
+ {
+  "id": "B92l56wd07M",
+  "date": "2026-12-18",
+  "title": "BSE Share Price: Fee Up 9.2%, Stock Up 9.2% #Shorts",
+  "kind": "short",
+  "cat": "Markets"
+ },
+ {
+  "id": "-kPEg5CD_Cs",
+  "date": "2026-12-18",
+  "title": "BSE Share Price: Fee Up 9.2%, Stock Up 9.2%",
+  "kind": "video",
+  "cat": "Markets"
  },
  {
   "id": "UK0VNGi0Ytw",

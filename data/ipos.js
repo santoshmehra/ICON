@@ -1,6 +1,6 @@
 /* IPO tracker: open, upcoming and recently listed mainboard and SME issues. Facts from exchange notices and offer documents; not a recommendation. Updated daily. */
 window.ICON_DATA = window.ICON_DATA || {};
-ICON_DATA.iposUpdated = "2026-12-18";
+ICON_DATA.iposUpdated = "2026-12-19";
 ICON_DATA.ipos = [
  {
   "name": "Alps Digital Devices",
@@ -138,6 +138,33 @@ ICON_DATA.ipos = [
   "size": "₹33.18 cr"
  },
  {
+  "name": "Krishna Buildspace",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-22",
+  "close": "2026-12-24",
+  "band": "₹129–136",
+  "size": "₹134.64 cr"
+ },
+ {
+  "name": "Maharaja Polyfab",
+  "seg": "SME",
+  "exch": "BSE SME",
+  "open": "2026-12-22",
+  "close": "2026-12-24",
+  "band": "₹84 (fixed)",
+  "size": "₹47.47 cr"
+ },
+ {
+  "name": "Sagar Defence Engineering",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-22",
+  "close": "2026-12-24",
+  "band": "₹93–98",
+  "size": "₹3,409.50 cr"
+ },
+ {
   "name": "Supreet Chemicals",
   "seg": "Mainboard",
   "exch": "NSE · BSE",
@@ -145,6 +172,15 @@ ICON_DATA.ipos = [
   "close": "2026-12-24",
   "band": "₹134–142",
   "size": "₹400.00 cr"
+ },
+ {
+  "name": "Transline Technologies",
+  "seg": "Mainboard",
+  "exch": "NSE · BSE",
+  "open": "2026-12-28",
+  "close": "2026-12-30",
+  "band": "To be announced",
+  "size": "To be announced"
  },
  {
   "name": "Atomberg Technologies",
@@ -305,45 +341,5 @@ ICON_DATA.ipos = [
   "band": "₹81 (issue price)",
   "size": "₹52.73 cr",
   "listed": "2026-12-14"
- },
- {
-  "name": "Integris Medtech",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-04",
-  "close": "2026-12-08",
-  "band": "₹473 (issue price)",
-  "size": "₹1,113 cr",
-  "listed": "2026-12-11"
- },
- {
-  "name": "Shree Balajee Tapes and Packaging",
-  "seg": "SME",
-  "exch": "NSE Emerge",
-  "open": "2026-12-04",
-  "close": "2026-12-08",
-  "band": "₹114 (issue price)",
-  "size": "₹16.54 cr",
-  "listed": "2026-12-11"
- },
- {
-  "name": "TMC Transformers (India)",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-04",
-  "close": "2026-12-08",
-  "band": "₹642 (issue price)",
-  "size": "₹550.00 cr",
-  "listed": "2026-12-11"
- },
- {
-  "name": "Travelstack Tech",
-  "seg": "Mainboard",
-  "exch": "NSE · BSE",
-  "open": "2026-12-04",
-  "close": "2026-12-08",
-  "band": "₹175 (issue price)",
-  "size": "₹662.65 cr",
-  "listed": "2026-12-11"
  }
 ];
