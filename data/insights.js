@@ -1,7 +1,25 @@
 /* Insights: document posts from the ICON by Amatya LinkedIn page. Updated daily. Newest first. */
 window.ICON_DATA = window.ICON_DATA || {};
-ICON_DATA.insightsUpdated = "2026-12-18";
+ICON_DATA.insightsUpdated = "2026-12-20";
 ICON_DATA.insights = [
+ {
+  "id": "7540256116325294080",
+  "date": "2026-12-20",
+  "title": "Inox India and Linde India: which price already assumes the boom?",
+  "cat": "Markets",
+  "excerpt": "India's chip and space boom runs on liquid oxygen and nitrogen, kept below minus 180°C. The two listed companies that sell the cold trade at 92 and 107 times earnings.",
+  "cover": "assets/insights/7540256116325294080.jpg",
+  "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540256116325294080/"
+ },
+ {
+  "id": "7539714742060339201",
+  "date": "2026-12-18",
+  "title": "BSE ends its options discount: traders pay more, shareholders cheer",
+  "cat": "Markets",
+  "excerpt": "BSE just told its options traders to pay 9.2% more in fees. Its shareholders sent the stock up 9.2% the next day.",
+  "cover": "assets/insights/7539714742060339201.jpg",
+  "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539714742060339201/"
+ },
  {
   "id": "7539524847589027840",
   "date": "2026-12-18",

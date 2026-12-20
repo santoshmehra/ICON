@@ -1,7 +1,7 @@
 /* Media Center: public videos on the Capital Markets by ICON YouTube channel. Updated daily. Newest first. */
 window.ICON_DATA = window.ICON_DATA || {};
 ICON_DATA.channel = {"youtube": "https://www.youtube.com/@capitalmarketsbyicon", "instagram": "https://www.instagram.com/capitalmarketsbyicon/", "linkedin": "https://www.linkedin.com/company/iconbyamatya/"};
-ICON_DATA.videosUpdated = "2026-12-19";
+ICON_DATA.videosUpdated = "2026-12-20";
 ICON_DATA.videos = [
  {
   "id": "EmwWdb62CwA",

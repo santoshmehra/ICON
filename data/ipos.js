@@ -1,6 +1,6 @@
 /* IPO tracker: open, upcoming and recently listed mainboard and SME issues. Facts from exchange notices and offer documents; not a recommendation. Updated daily. */
 window.ICON_DATA = window.ICON_DATA || {};
-ICON_DATA.iposUpdated = "2026-12-19";
+ICON_DATA.iposUpdated = "2026-12-20";
 ICON_DATA.ipos = [
  {
   "name": "Alps Digital Devices",
