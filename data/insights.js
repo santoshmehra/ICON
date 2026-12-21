@@ -1,7 +1,16 @@
 /* Insights: document posts from the ICON by Amatya LinkedIn page. Updated daily. Newest first. */
 window.ICON_DATA = window.ICON_DATA || {};
-ICON_DATA.insightsUpdated = "2026-12-20";
+ICON_DATA.insightsUpdated = "2026-12-21";
 ICON_DATA.insights = [
+ {
+  "id": "7540619164705681408",
+  "date": "2026-12-21",
+  "title": "One lot in every 2026 IPO: did the IPOs win, or did luck?",
+  "cat": "IPO",
+  "excerpt": "One lot in every IPO of 2026 would have made 23.6%. The Nifty 50 is down 1.5% for the year. There's a catch.",
+  "cover": "assets/insights/7540619164705681408.jpg",
+  "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540619164705681408/"
+ },
  {
   "id": "7540256116325294080",
   "date": "2026-12-20",

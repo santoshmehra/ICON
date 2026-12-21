@@ -1,8 +1,22 @@
 /* Media Center: public videos on the Capital Markets by ICON YouTube channel. Updated daily. Newest first. */
 window.ICON_DATA = window.ICON_DATA || {};
 ICON_DATA.channel = {"youtube": "https://www.youtube.com/@capitalmarketsbyicon", "instagram": "https://www.instagram.com/capitalmarketsbyicon/", "linkedin": "https://www.linkedin.com/company/iconbyamatya/"};
-ICON_DATA.videosUpdated = "2026-12-20";
+ICON_DATA.videosUpdated = "2026-12-21";
 ICON_DATA.videos = [
+ {
+  "id": "21b368PgIUo",
+  "date": "2026-12-21",
+  "title": "2026 IPOs: one lot in all 128 made 23.6%. The Nifty fell.",
+  "kind": "video",
+  "cat": "IPO"
+ },
+ {
+  "id": "M2fmYgULZJ0",
+  "date": "2026-12-20",
+  "title": "Infra.Market's Back-Door Listing, Atomberg vs OYO, Sun Pharma's Debt | Week in Review",
+  "kind": "video",
+  "cat": "Markets"
+ },
  {
   "id": "EmwWdb62CwA",
   "date": "2026-12-19",
